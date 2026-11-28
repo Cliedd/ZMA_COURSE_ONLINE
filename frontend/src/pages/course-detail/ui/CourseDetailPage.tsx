@@ -4,7 +4,7 @@ import { Star, Check, ShoppingCart, BookOpen } from 'lucide-react'
 import { Skeleton, Picture } from '@/shared/ui'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { formatPrice, formatDuration } from '@/shared/config/i18n'
-import { useCourse, courseSkills, courseCurriculum, curriculumLessonCount } from '@/entities/course'
+import { useCourse, courseSkills, courseCurriculum, curriculumLessonCount, localizeOfficialCourse } from '@/entities/course'
 import { useEnrollmentCheck } from '@/entities/enrollment'
 import { useAuthStore } from '@/entities/session'
 import { slugify } from '@/shared/lib/slugify'
@@ -34,33 +34,34 @@ export function CourseDetailPage() {
   if (isLoading) return <CourseDetailSkeleton />
   if (isError || !course) return <NotFoundState />
 
-  const skills = courseSkills(course).slice(0, 6)
-  const sections = courseCurriculum(course)
+  const displayCourse = localizeOfficialCourse(course)
+  const skills = courseSkills(displayCourse).slice(0, 6)
+  const sections = courseCurriculum(displayCourse)
   const lessonTotal = course.lessonCount || curriculumLessonCount(sections)
 
   return (
     <div>
-      <Breadcrumb items={[{ label: t('catalogue.shop'), to: '/catalogue' }, { label: course.title }]} />
+      <Breadcrumb items={[{ label: t('catalogue.shop'), to: '/catalogue' }, { label: displayCourse.title }]} />
 
       {/* En-tête sombre (scène) */}
       <section data-theme="dark" className="relative isolate overflow-hidden bg-scene text-scene-ink">
         <div className="absolute inset-0 -z-10">
-          {course.thumbnailMediaId ? (
-            <img src={`/api/v1/media/${course.thumbnailMediaId}/public-image`} alt="" className="h-full w-full object-cover" />
+          {displayCourse.thumbnailMediaId ? (
+            <img src={`/api/v1/media/${displayCourse.thumbnailMediaId}/public-image`} alt="" className="h-full w-full object-cover" />
           ) : (
-            <Picture image={courseImage(course)} alt="" priority sizes="100vw" className="h-full w-full object-cover" />
+            <Picture image={courseImage(displayCourse)} alt="" priority sizes="100vw" className="h-full w-full object-cover" />
           )}
           <div className="absolute inset-0 bg-gradient-to-r from-scene via-scene/65 to-scene/20" />
         </div>
         <div className="container max-w-3xl py-16">
           <span className="flex items-center gap-2 font-sans text-eyebrow font-bold uppercase tracking-[0.22em] text-accent">
-            {course.department && (
-              <span className={cn('inline-block h-1.5 w-1.5 shrink-0 rounded-full', deptDotClass(course.department))} aria-hidden />
+            {displayCourse.department && (
+              <span className={cn('inline-block h-1.5 w-1.5 shrink-0 rounded-full', deptDotClass(displayCourse.department))} aria-hidden />
             )}
-            {levelLabel(t, course.level)}{course.department ? ` · ${departmentLabel(t, course.department)}` : ''}
+            {levelLabel(t, displayCourse.level)}{displayCourse.department ? ` · ${departmentLabel(t, displayCourse.department)}` : ''}
           </span>
-          <h1 className="mt-4 font-serif text-h1 leading-tight text-scene-ink">{course.title}</h1>
-          {course.shortDescription && <p className="mt-4 max-w-2xl font-sans text-body leading-relaxed text-scene-ink/70">{course.shortDescription}</p>}
+          <h1 className="mt-4 font-serif text-h1 leading-tight text-scene-ink">{displayCourse.title}</h1>
+          {displayCourse.shortDescription && <p className="mt-4 max-w-2xl font-sans text-body leading-relaxed text-scene-ink/70">{displayCourse.shortDescription}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-sm text-scene-ink/70">
             {course.teacherName && (
               <span>{t('course.by')} <Link to={`/teachers/${slugify(course.teacherName)}`} className="text-accent hover:underline">{course.teacherName}</Link></span>
@@ -88,9 +89,9 @@ export function CourseDetailPage() {
             </section>
           )}
 
-          {course.description && (
+          {displayCourse.description && (
             <section>
-              <p className="max-w-prose whitespace-pre-line font-sans text-body leading-relaxed text-ink-muted">{course.description}</p>
+              <p className="max-w-prose whitespace-pre-line font-sans text-body leading-relaxed text-ink-muted">{displayCourse.description}</p>
             </section>
           )}
 
@@ -106,7 +107,7 @@ export function CourseDetailPage() {
           <div className="border-2 border-ink bg-surface">
             <div className="border-b border-line p-6">
               <p className="font-serif text-display leading-none text-ink">
-                {course.price > 0 ? formatPrice(course.price) : t('course.free')}
+                {displayCourse.price > 0 ? formatPrice(displayCourse.price) : t('course.free')}
               </p>
               {isAuthenticated && isCheckLoading ? (
                 <Skeleton className="mt-5 h-[44px] w-full" />
@@ -138,10 +139,10 @@ export function CourseDetailPage() {
 
             <ul className="divide-y divide-line font-sans text-sm">
               <SummaryRow label={t('catalogue.filtersLevel')} value={levelLabel(t, course.level)} />
-              {course.department && <SummaryRow label={t('catalogue.filtersDept')} value={departmentLabel(t, course.department)} />}
-              {course.durationHours > 0 && <SummaryRow label={t('course.duration')} value={formatDuration(course.durationHours)} />}
+              {displayCourse.department && <SummaryRow label={t('catalogue.filtersDept')} value={departmentLabel(t, displayCourse.department)} />}
+              {displayCourse.durationHours > 0 && <SummaryRow label={t('course.duration')} value={formatDuration(displayCourse.durationHours)} />}
               {lessonTotal > 0 && <SummaryRow label={t('course.syllabus')} value={t('course.lessons', { count: lessonTotal })} />}
-              {course.ects != null && course.ects > 0 && <SummaryRow label="ECTS" value={String(course.ects)} />}
+              {displayCourse.ects != null && displayCourse.ects > 0 && <SummaryRow label="ECTS" value={String(displayCourse.ects)} />}
             </ul>
           </div>
         </aside>

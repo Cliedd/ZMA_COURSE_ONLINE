@@ -6,7 +6,7 @@ import { Play, Check, Lock, VideoOff, Loader2, AlertCircle, RefreshCw, Megaphone
 import { Skeleton, ProgressBar } from '@/shared/ui'
 import { get, AppError } from '@/shared/api/http'
 import { cn } from '@/shared/lib/cn'
-import { useCourseById, courseCurriculum, curriculumLessonCount, lessonTitle } from '@/entities/course'
+import { useCourseById, courseCurriculum, curriculumLessonCount, lessonTitle, localizeOfficialCourse } from '@/entities/course'
 import { useMyEnrollments, useUpdateProgress } from '@/entities/enrollment'
 import { useQuizByLesson } from '@/hooks/useQuiz'
 import { CourseAnnouncements } from '@/features/course-announcements'
@@ -132,12 +132,12 @@ export function VideoPlayer({ mediaId, title, courseId }: VideoPlayerProps) {
           controls
           autoPlay={false}
           preload="metadata"
-          aria-label={title || t('player.videoPlayer', 'Lecteur vidéo')}
+          aria-label={title || t('player.videoPlayer')}
           className="h-full w-full object-contain"
           onError={() => setError(t('player.videoError'))}
         >
           <source src={streamUrl} />
-          {t('player.unsupportedBrowser', 'Votre navigateur ne prend pas en charge la lecture de vidéos.')}
+          {t('player.unsupportedBrowser')}
         </video>
       )}
     </div>
@@ -158,6 +158,7 @@ function extractLessonIds(curriculumJson: string): (string | undefined)[] {
 }
 
 function ActiveLessonQuizButton({ lessonId }: { lessonId: string | undefined }) {
+  const { t } = useTranslation()
   const { data: lessonQuiz } = useQuizByLesson(lessonId)
   if (!lessonQuiz || !lessonId) return null
   return (
@@ -165,7 +166,7 @@ function ActiveLessonQuizButton({ lessonId }: { lessonId: string | undefined }) 
       to={`/quiz/${lessonId}`}
       className="inline-flex items-center gap-2 rounded bg-ink px-5 py-2.5 text-sm font-semibold text-paper"
     >
-      Passer le quiz →
+      {t('quiz.take.start')}
     </Link>
   )
 }
@@ -192,7 +193,8 @@ export function CoursePlayer() {
   const [activeTab, setActiveTab] = useState<PlayerTab>('lesson')
 
   const enrollment = enrollments.find((e) => e.courseId === courseId)
-  const sections = course ? courseCurriculum(course) : []
+  const displayCourse = course ? localizeOfficialCourse(course) : null
+  const sections = displayCourse ? courseCurriculum(displayCourse) : []
   const lessons = sections.flatMap((s) => s.lessons)
   const [current, setCurrent] = useState(0)
 
@@ -204,9 +206,9 @@ export function CoursePlayer() {
           <AlertCircle className="h-8 w-8 text-danger" aria-hidden />
         </span>
         <div>
-          <p className="font-serif text-h3 text-scene-ink">{t('player.courseLoadError', 'Cours introuvable')}</p>
+          <p className="font-serif text-h3 text-scene-ink">{t('player.courseLoadError')}</p>
           <p className="mt-2 max-w-sm font-sans text-sm text-scene-ink/60">
-            {t('player.courseLoadErrorDetail', 'Ce cours n\'est plus disponible. Il a peut-être été déplacé ou supprimé. Consultez votre espace d\'apprentissage ou le catalogue.')}
+            {t('player.courseLoadErrorDetail')}
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3">
@@ -214,13 +216,13 @@ export function CoursePlayer() {
             href="/my-courses"
             className="inline-flex min-h-touch items-center gap-2 rounded bg-accent px-5 font-sans text-sm font-semibold text-scene"
           >
-            {t('player.backToCourses', 'Mes cours')}
+            {t('player.backToCourses')}
           </a>
           <a
             href="/catalogue"
             className="inline-flex min-h-touch items-center gap-2 rounded border border-scene-ink/30 px-5 font-sans text-sm font-semibold text-scene-ink"
           >
-            {t('player.browseCatalogue', 'Catalogue')}
+            {t('player.browseCatalogue')}
           </a>
           <button
             type="button"
@@ -228,7 +230,7 @@ export function CoursePlayer() {
             className="inline-flex min-h-touch items-center gap-2 rounded px-4 font-sans text-sm text-scene-ink/50 hover:text-scene-ink"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden />
-            {t('player.retry', 'Réessayer')}
+            {t('player.retry')}
           </button>
         </div>
       </div>
@@ -268,7 +270,7 @@ export function CoursePlayer() {
             )}
           >
             <BookOpen className="h-4 w-4" aria-hidden />
-            {t('player.lesson', 'Leçon')}
+            {t('player.lesson')}
           </button>
           <button
             role="tab"
@@ -282,7 +284,7 @@ export function CoursePlayer() {
             )}
           >
             <Megaphone className="h-4 w-4" aria-hidden />
-            Annonces
+            {t('player.announcements')}
             <AnnouncementBadge courseId={courseId} />
           </button>
         </div>
@@ -290,8 +292,8 @@ export function CoursePlayer() {
         {/* Tab panels */}
         {activeTab === 'lesson' ? (
           <div className="p-6">
-            <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent">{course.title}</p>
-            <h1 className="mt-2 font-serif text-h2 text-scene-ink">{activeLesson ? lessonTitle(activeLesson) : course.title}</h1>
+            <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent">{displayCourse?.title}</p>
+            <h1 className="mt-2 font-serif text-h2 text-scene-ink">{activeLesson ? lessonTitle(activeLesson) : displayCourse?.title}</h1>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button onClick={markComplete} disabled={!enrollment || updateProgress.isPending}
                 className="inline-flex min-h-touch items-center gap-2 rounded bg-accent px-5 font-sans text-sm font-semibold text-scene disabled:opacity-50">

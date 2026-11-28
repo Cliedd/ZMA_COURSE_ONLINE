@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { CheckCircle, XCircle, AlertTriangle, Info, Loader2, RotateCcw } from 'lucide-react'
 import { useQuizByLesson, useMyQuizAttempts, useSubmitQuizAttempt } from '../../../hooks/useQuiz'
 
 export function QuizPage() {
+  const { t } = useTranslation()
   const { lessonId } = useParams<{ lessonId: string }>()
   const { data: quiz, isLoading: quizLoading } = useQuizByLesson(lessonId)
   const { data: attempts = [], isLoading: attemptsLoading } = useMyQuizAttempts(quiz?.id)
@@ -26,7 +28,7 @@ export function QuizPage() {
   if (!quiz) {
     return (
       <div className="container py-16 text-center">
-        <p className="text-muted-foreground">Aucun quiz disponible pour cette leçon.</p>
+        <p className="text-muted-foreground">{t('quiz.take.noQuiz')}</p>
       </div>
     )
   }
@@ -44,9 +46,9 @@ export function QuizPage() {
             ? <CheckCircle className="h-8 w-8 text-success" />
             : <XCircle className="h-8 w-8 text-destructive" />}
         </div>
-        <h1 className="font-serif text-2xl text-ink mb-2">{lastAttempt.passed ? 'Examen réussi !' : 'Examen non réussi'}</h1>
-        <p className="text-muted-foreground mb-4">Vous avez déjà passé cet examen. Score obtenu : <strong>{lastAttempt.score}%</strong></p>
-        <p className="text-sm text-muted-foreground">Cet examen de passage ne peut être tenté qu'une seule fois.</p>
+        <h1 className="font-serif text-2xl text-ink mb-2">{lastAttempt.passed ? t('quiz.take.passed') : t('quiz.take.failed')}</h1>
+        <p className="text-muted-foreground mb-4">{t('quiz.take.alreadyDoneScore')}<strong>{lastAttempt.score}%</strong></p>
+        <p className="text-sm text-muted-foreground">{t('quiz.take.examSingleAttempt')}</p>
       </div>
     )
   }
@@ -62,13 +64,13 @@ export function QuizPage() {
               : <XCircle className="h-8 w-8 text-destructive" />}
           </div>
           <h1 className="font-serif text-2xl text-ink mb-2">
-            {result.passed ? 'Bravo, vous avez réussi !' : 'Score insuffisant'}
+            {result.passed ? t('quiz.take.passed') : t('quiz.take.failed')}
           </h1>
           <p className="text-muted-foreground">
-            Score : <strong>{result.score}%</strong> — Seuil de réussite : <strong>{quiz.passingScore}%</strong>
+            {t('quiz.take.score')} <strong>{result.score}%</strong> — {t('quiz.take.passingScore')} <strong>{quiz.passingScore}%</strong>
           </p>
           {result.attemptNumber > 1 && (
-            <p className="text-xs text-muted-foreground mt-1">Tentative n°{result.attemptNumber}</p>
+            <p className="text-xs text-muted-foreground mt-1">{t('quiz.take.attemptNumber', { number: result.attemptNumber })}</p>
           )}
         </div>
 
@@ -78,7 +80,7 @@ export function QuizPage() {
               onClick={() => { setSubmitted(false); setAnswers({}); setResult(null) }}
               className="inline-flex items-center gap-2 rounded bg-ink px-6 py-2.5 text-sm font-semibold text-paper"
             >
-              <RotateCcw className="h-4 w-4" /> Réessayer
+              <RotateCcw className="h-4 w-4" /> {t('quiz.take.retry')}
             </button>
           </div>
         )}
@@ -104,21 +106,21 @@ export function QuizPage() {
   return (
     <div className="container py-8 max-w-2xl">
       <h1 className="font-serif text-2xl text-ink mb-2">{quiz.title}</h1>
-      <p className="text-sm text-muted-foreground mb-6">{quiz.questions.length} question{quiz.questions.length > 1 ? 's' : ''}</p>
+      <p className="text-sm text-muted-foreground mb-6">{t('quiz.take.questionCount', { count: quiz.questions.length })}</p>
 
       {/* Mode banner */}
       {isExam ? (
         <div className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 mb-8">
           <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
           <p className="text-sm text-destructive">
-            <strong>Attention —</strong> Vous ne pouvez passer cet examen qu'une seule fois. Prenez le temps de vous concentrer avant de commencer.
+            {t('quiz.take.examBanner')}
           </p>
         </div>
       ) : (
         <div className="flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/5 px-4 py-3 mb-8">
           <Info className="h-5 w-5 text-warning shrink-0 mt-0.5" />
           <p className="text-sm text-warning">
-            Vous pouvez reprendre cet examen autant de fois que nécessaire jusqu'à ce que vous réussissiez. Il s'agit d'un examen de test pour consolider vos apprentissages.
+            {t('quiz.take.trainingBanner')}
           </p>
         </div>
       )}
@@ -164,13 +166,13 @@ export function QuizPage() {
           className="flex items-center gap-2 rounded bg-ink px-8 py-3 text-sm font-semibold text-paper disabled:opacity-50"
         >
           {submitAttempt.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-          Soumettre mes réponses
+          {t('quiz.take.submit')}
         </button>
       </div>
 
       {!allAnswered && (
         <p className="text-center text-xs text-muted-foreground mt-3">
-          Répondez à toutes les questions pour pouvoir soumettre.
+          {t('quiz.take.answerAll')}
         </p>
       )}
     </div>

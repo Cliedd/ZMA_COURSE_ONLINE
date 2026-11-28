@@ -49,7 +49,7 @@ export function CourseEditorPage() {
   if (isLoading) {
     return (
       <div>
-        <Breadcrumb items={[{ label: 'Modifier le cours' }]} />
+        <Breadcrumb items={[{ label: t('courseEditor.editTitle') }]} />
         <div className="container py-8">
           <Skeleton className="h-8 w-1/2" />
           <Skeleton className="mt-4 h-64 w-full" />
@@ -61,9 +61,9 @@ export function CourseEditorPage() {
   if (isError || !course) {
     return (
       <div>
-        <Breadcrumb items={[{ label: 'Modifier le cours' }]} />
+        <Breadcrumb items={[{ label: t('courseEditor.editTitle') }]} />
         <div className="container py-8">
-          <p className="font-sans text-body text-ink-muted">Ce cours est introuvable.</p>
+          <p className="font-sans text-body text-ink-muted">{t('courseEditor.notFound')}</p>
         </div>
       </div>
     )
@@ -75,7 +75,7 @@ export function CourseEditorPage() {
     if (!courseId) return
     updateCourse.mutate(
       { id: courseId, data: { ...data, curriculumJson: JSON.stringify(currentSections) } },
-      { onError: (err) => toast.error(err instanceof AppError && err.status === 403 ? 'Accès refusé. Ce cours ne vous appartient pas.' : 'Impossible de sauvegarder le cours.') },
+      { onError: (err) => toast.error(err instanceof AppError && err.status === 403 ? t('courseEditor.accessDenied') : t('courseEditor.saveError')) },
     )
   }
 
@@ -85,7 +85,7 @@ export function CourseEditorPage() {
     const data = toWriteRequest(course, { curriculumJson: JSON.stringify(next) })
     updateCourse.mutate(
       { id: courseId, data },
-      { onError: (err) => toast.error(err instanceof AppError && err.status === 403 ? 'Accès refusé. Ce cours ne vous appartient pas.' : 'Impossible de sauvegarder le cours.') },
+      { onError: (err) => toast.error(err instanceof AppError && err.status === 403 ? t('courseEditor.accessDenied') : t('courseEditor.saveError')) },
     )
     // Link each lesson's media to this course so enrolled students can play it.
     // Fire-and-forget — failures are non-blocking (the fallback courseId param handles playback).
@@ -108,7 +108,7 @@ export function CourseEditorPage() {
 
   return (
     <div>
-      <Breadcrumb items={[{ label: 'Modifier le cours' }]} />
+      <Breadcrumb items={[{ label: t('courseEditor.editTitle') }]} />
       <div className="container py-8">
         <h1 className="font-serif text-h1 text-ink">{course.title}</h1>
 
@@ -121,16 +121,16 @@ export function CourseEditorPage() {
         </section>
 
         <section className="mt-8 border-t border-line pt-8">
-          <h2 className="font-serif text-h3 text-ink mb-3">Annonces</h2>
+          <h2 className="font-serif text-h3 text-ink mb-3">{t('courseEditor.announcements')}</h2>
           <p className="font-sans text-sm text-ink-muted mb-4">
-            Publiez des annonces pour vos étudiants (mises à jour du cours, devoirs, rappels…).
+            {t('courseEditor.announcementDescription')}
           </p>
           <Link
             to={`/teacher/courses/${courseId}/announcements`}
             className="inline-flex min-h-touch items-center gap-2 rounded border border-line bg-surface px-5 font-sans text-sm font-semibold text-ink hover:bg-surface/80"
           >
             <Megaphone className="h-4 w-4 text-accent" aria-hidden />
-            Gérer les annonces
+            {t('courseEditor.manageAnnouncements')}
           </Link>
         </section>
 

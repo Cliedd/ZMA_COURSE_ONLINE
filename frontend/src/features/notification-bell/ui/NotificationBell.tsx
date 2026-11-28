@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Bell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { formatDateTime } from '@/shared/config/i18n'
 import { useNotifications, useUnreadCount, useMarkAsRead, useMarkAllAsRead } from '@/entities/notification'
 import type { Notification } from '@/entities/notification'
 
@@ -16,12 +17,7 @@ function NotifItem({ notif, onRead }: { notif: Notification; onRead: (id: string
       <div className={`flex-1 min-w-0 ${notif.read ? 'pl-5' : ''}`}>
         <p className="font-sans text-sm text-ink leading-snug">{notif.message}</p>
         <time className="mt-0.5 block font-sans text-xs text-ink-muted">
-          {new Date(notif.createdAt).toLocaleDateString('fr-FR', {
-            day: '2-digit',
-            month: 'short',
-            hour: '2-digit',
-            minute: '2-digit',
-          })}
+          {formatDateTime(notif.createdAt)}
         </time>
       </div>
       {!notif.read && (

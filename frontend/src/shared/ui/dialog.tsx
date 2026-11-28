@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 import type { ComponentPropsWithoutRef, ElementRef, ReactNode } from 'react'
 import * as RadixDialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 
 export const Dialog = RadixDialog.Root
@@ -28,7 +29,9 @@ interface DialogContentProps extends ComponentPropsWithoutRef<typeof RadixDialog
  * du défilement de fond et les attributs ARIA. Rien de tout cela n'est réécrit ici.
  */
 export const DialogContent = forwardRef<ElementRef<typeof RadixDialog.Content>, DialogContentProps>(
-  ({ className, title, hideTitle = false, children, ...props }, ref) => (
+  ({ className, title, hideTitle = false, children, ...props }, ref) => {
+    const { t } = useTranslation()
+    return (
     <RadixDialog.Portal>
       <RadixDialog.Overlay className="fixed inset-0 z-40 bg-scene/60" />
       <RadixDialog.Content
@@ -44,7 +47,7 @@ export const DialogContent = forwardRef<ElementRef<typeof RadixDialog.Content>, 
             {title}
           </RadixDialog.Title>
           <RadixDialog.Close
-            aria-label="Fermer"
+            aria-label={t('accessibility.close')}
             className="grid min-h-touch min-w-touch place-items-center rounded border border-line text-ink-muted"
           >
             <X className="h-4 w-4" aria-hidden />
@@ -53,6 +56,7 @@ export const DialogContent = forwardRef<ElementRef<typeof RadixDialog.Content>, 
         <div className="flex-1 overflow-y-auto">{children}</div>
       </RadixDialog.Content>
     </RadixDialog.Portal>
-  ),
+    )
+  },
 )
 DialogContent.displayName = 'DialogContent'

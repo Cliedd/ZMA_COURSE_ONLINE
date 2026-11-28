@@ -1,5 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { localizeOfficialCourseTitle } from '@/entities/course'
 import { Send, ChevronLeft, Loader2, MessageSquare, Lock, Users, Circle } from 'lucide-react'
 import { Button } from '../../components/ui/button'
 import { Separator } from '../../components/ui/separator'
@@ -16,12 +18,13 @@ import { useAuthStore } from '@/entities/session'
 import type { ChatMessage } from '../../types'
 
 function ConnectionDot({ status }: { status: 'connecting' | 'connected' | 'disconnected' }) {
+  const { t } = useTranslation()
   const color =
     status === 'connected' ? 'text-emerald-500' :
     status === 'connecting' ? 'text-amber-500' : 'text-muted-foreground'
   const label =
-    status === 'connected' ? 'En direct' :
-    status === 'connecting' ? 'Connexion...' : 'Hors ligne'
+    status === 'connected' ? t('chat.connection.live') :
+    status === 'connecting' ? t('chat.connection.connecting') : t('chat.connection.offline')
   return (
     <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
       <Circle className={cn('h-2 w-2 fill-current', color)} />
@@ -32,6 +35,7 @@ function ConnectionDot({ status }: { status: 'connecting' | 'connected' | 'disco
 
 /** Sidebar — liste des canaux accessibles */
 function ChatSidebar({ activeCourseId }: { activeCourseId?: string }) {
+  const { t } = useTranslation()
   const { role } = useAuthStore()
   const isTeacher = role === 'TEACHER'
   const { data: teacherRooms = [] } = useTeacherChatRooms()
@@ -44,14 +48,14 @@ function ChatSidebar({ activeCourseId }: { activeCourseId?: string }) {
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-muted/30 md:flex">
       <div className="px-4 py-3.5 border-b border-border">
-        <p className="text-sm font-semibold">Conversations</p>
+        <p className="text-sm font-semibold">{t('chat.conversations')}</p>
       </div>
       <div className="flex-1 overflow-y-auto py-2">
         {items.length === 0 ? (
           <p className="px-4 py-3 text-xs text-muted-foreground">
             {isTeacher
-              ? 'Aucune conversation de cours pour l\'instant.'
-              : 'Inscrivez-vous à un cours pour accéder au chat.'}
+              ? t('chat.noTeacherConversations')
+              : t('chat.enrollToChat')}
           </p>
         ) : (
           items.map(item => (
@@ -77,9 +81,11 @@ function ChatSidebar({ activeCourseId }: { activeCourseId?: string }) {
 
 /** Bulle de message */
 function MessageBubble({ msg, myEmail }: { msg: ChatMessage; myEmail: string | null }) {
+  const { t, i18n } = useTranslation()
   const isMe = msg.senderEmail === myEmail
   const initials = msg.senderName?.slice(0, 2).toUpperCase() ?? '??'
-  const time = new Date(msg.sentAt).toLocaleTimeString('fr-FR', {
+  const locale = i18n.resolvedLanguage?.startsWith('fr') ? 'fr-FR' : 'en-US'
+  const time = new Date(msg.sentAt).toLocaleTimeString(locale, {
     hour: '2-digit',
     minute: '2-digit',
   })
@@ -98,7 +104,7 @@ function MessageBubble({ msg, myEmail }: { msg: ChatMessage; myEmail: string | n
         )}>
           <span className="font-medium">{msg.senderName}</span>
           <span>{time}</span>
-          {msg.editedAt && <span className="italic">modifié</span>}
+          {msg.editedAt && <span className="italic">{t('chat.edited')}</span>}
         </div>
         <div className={cn(
           'rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap',
@@ -114,6 +120,7 @@ function MessageBubble({ msg, myEmail }: { msg: ChatMessage; myEmail: string | n
 }
 
 export const ChatPage = () => {
+  const { t } = useTranslation()
   const { courseId } = useParams<{ courseId: string }>()
   const navigate = useNavigate()
   const { email, role, isAuthenticated } = useAuthStore()
@@ -162,14 +169,14 @@ export const ChatPage = () => {
           <Lock className="h-8 w-8 text-destructive" />
         </div>
         <div>
-          <h2 className="text-xl font-bold">Accès restreint</h2>
+          <h2 className="text-xl font-bold">{t('chat.restricted')}</h2>
           <p className="text-muted-foreground mt-1 text-sm">
-            Vous devez être inscrit à ce cours pour accéder au chat.
+            {t('chat.enrollRequired')}
           </p>
         </div>
         {course && (
           <Link to={`/checkout/${course.id}`}>
-            <Button>S'inscrire au cours</Button>
+            <Button>{t('chat.enroll')}</Button>
           </Link>
         )}
       </div>
@@ -201,21 +208,21 @@ export const ChatPage = () => {
         <div className="flex items-center gap-4 border-b border-border px-6 py-3 glass shrink-0">
           <Link to={isTeacher ? '/teacher' : '/dashboard'} className="md:hidden">
             <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground h-8 px-2.5">
-              <ChevronLeft className="h-4 w-4" /> Retour
+              <ChevronLeft className="h-4 w-4" /> {t('chat.back')}
             </Button>
           </Link>
           <Separator orientation="vertical" className="h-4 md:hidden" />
           <div className="flex items-center gap-2 flex-1 min-w-0">
             <MessageSquare className="h-4 w-4 text-primary shrink-0" />
-            <p className="text-sm font-semibold truncate">{course?.title ?? 'Chargement...'}</p>
+            <p className="text-sm font-semibold truncate">{course ? localizeOfficialCourseTitle(course) : t('chat.loading')}</p>
             {room && (
-              <Badge variant="outline" className="text-[10px] ml-1">Canal actif</Badge>
+              <Badge variant="outline" className="text-[10px] ml-1">{t('chat.activeChannel')}</Badge>
             )}
           </div>
           <ConnectionDot status={connectionStatus} />
           {isTeacher && (
             <Badge variant="secondary" className="text-xs gap-1">
-              <Users className="h-3 w-3" /> Enseignant
+              <Users className="h-3 w-3" /> {t('chat.teacher')}
             </Badge>
           )}
         </div>
@@ -232,11 +239,11 @@ export const ChatPage = () => {
                 <MessageSquare className="h-6 w-6 text-muted-foreground" />
               </div>
               <div>
-                <p className="font-medium">Aucun canal disponible</p>
+                <p className="font-medium">{t('chat.noChannel')}</p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {isTeacher
-                    ? 'Créez le canal de ce cours pour démarrer la discussion.'
-                    : 'Le canal de discussion de ce cours sera bientôt disponible.'}
+                    ? t('chat.createChannelHint')
+                    : t('chat.channelSoon')}
                 </p>
               </div>
               {isTeacher && course && (
@@ -251,7 +258,7 @@ export const ChatPage = () => {
                 >
                   {createOrGetRoom.isPending
                     ? <Loader2 className="h-4 w-4 animate-spin" />
-                    : 'Créer le canal'}
+                    : t('chat.createChannel')}
                 </Button>
               )}
             </div>
@@ -260,8 +267,8 @@ export const ChatPage = () => {
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
                 <MessageSquare className="h-6 w-6 text-primary" />
               </div>
-              <p className="font-medium">Aucun message pour l'instant</p>
-              <p className="text-sm text-muted-foreground">Soyez le premier à écrire quelque chose !</p>
+              <p className="font-medium">{t('chat.noMessages')}</p>
+              <p className="text-sm text-muted-foreground">{t('chat.firstMessage')}</p>
             </div>
           ) : (
             messages.map((msg: ChatMessage) => (
@@ -275,7 +282,7 @@ export const ChatPage = () => {
         {room && (
           <div className="border-t border-border glass shrink-0">
             <p className="text-center text-[11px] text-muted-foreground italic px-4 pt-2">
-              Ce canal est dédié aux échanges pédagogiques avec l'enseignant. Soyez respectueux.
+              {t('chat.guidelines')}
             </p>
             <div className="p-4">
               <div className="max-w-4xl mx-auto flex items-end gap-3">
@@ -287,7 +294,7 @@ export const ChatPage = () => {
                 <div className="flex-1 relative">
                   <textarea
                     className="w-full rounded-xl border border-border bg-background px-4 py-3 pr-12 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 min-h-[44px] max-h-32"
-                    placeholder="Écrire un message..."
+                    placeholder={t('chat.messagePlaceholder')}
                     rows={1}
                     value={input}
                     onChange={e => setInput(e.target.value)}
@@ -302,6 +309,7 @@ export const ChatPage = () => {
                     )}
                     onClick={handleSend}
                     disabled={!input.trim() || sendMessage.isPending}
+                    aria-label={t('chat.send')}
                   >
                     {sendMessage.isPending
                       ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -310,7 +318,7 @@ export const ChatPage = () => {
                 </div>
               </div>
               <p className="text-center text-[10px] text-muted-foreground mt-2">
-                Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne
+                {t('chat.sendHint')}
               </p>
             </div>
           </div>

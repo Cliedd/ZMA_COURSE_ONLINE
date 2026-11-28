@@ -1,4 +1,5 @@
 import type { UseFormReturn } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Field, Input } from '@/shared/ui'
 import type { WizardFormValues } from '../model/useWizardForm'
 
@@ -7,51 +8,52 @@ const TEXTAREA_CLASSES =
 
 /** Étape 2 : descriptions, volume horaire, crédits, compétences visées et recommandations / prérequis / débouchés. */
 export function StepDetails({ form }: { form: UseFormReturn<WizardFormValues> }) {
+  const { t } = useTranslation()
   const { register, formState: { errors } } = form
 
   return (
     <div className="space-y-5">
-      <h2 className="font-serif text-h2 text-ink">Description & Recommandations</h2>
+      <h2 className="font-serif text-h2 text-ink">{t('courseWizard.details')}</h2>
 
-      <Field name="shortDescription" label="Description courte" required error={errors.shortDescription?.message}>
-        <Input placeholder="Résumé en une phrase" {...register('shortDescription')} />
+      <Field name="shortDescription" label={t('courseForm.shortDescription')} required error={errors.shortDescription?.message}>
+        <Input placeholder={t('courseWizard.shortSummaryPlaceholder')} {...register('shortDescription')} />
       </Field>
 
-      <Field name="description" label="Description détaillée" error={errors.description?.message}>
-        <textarea rows={5} className={TEXTAREA_CLASSES} placeholder="Décrivez ce que les étudiants vont apprendre..." {...register('description')} />
+      <Field name="description" label={t('courseForm.description')} error={errors.description?.message}>
+        <textarea rows={5} className={TEXTAREA_CLASSES} placeholder={t('courseWizard.descriptionPlaceholder')} {...register('description')} />
       </Field>
 
       <div className="grid grid-cols-2 gap-4">
-        <Field name="durationHours" label="Durée (heures)" error={errors.durationHours?.message}>
+        <Field name="durationHours" label={t('courseForm.duration')} error={errors.durationHours?.message}>
           <Input type="number" min={0} step="1" {...register('durationHours')} />
         </Field>
 
-        <Field name="ects" label="Crédits ECTS" error={errors.ects?.message}>
+        <Field name="ects" label={t('courseForm.ects')} error={errors.ects?.message}>
           <Input type="number" min={0} step="1" {...register('ects')} />
         </Field>
       </div>
 
-      <Field name="skills" label="Compétences visées (Ce que les étudiants vont apprendre)" error={errors.skills?.message}>
+      <Field name="skills" label={t('courseWizard.skillsLabel')} error={errors.skills?.message}>
         <div>
           <textarea
             rows={3}
             className={TEXTAREA_CLASSES}
-            placeholder={`Lecture de partition en clé de Sol et Fa\nAccompagnement de mélodies au piano`}
+            placeholder={t('courseWizard.skillsPlaceholder')}
             {...register('skills')}
           />
-          <p className="mt-1 font-sans text-xs text-ink-faint">Saisissez une compétence par ligne.</p>
+          <p className="mt-1 font-sans text-xs text-ink-faint">{t('courseWizard.skillsHelp')}</p>
         </div>
       </Field>
 
-      <Field name="debouches" label="Recommandations, prérequis & débouchés" error={errors.debouches?.message}>
+      <Field name="debouches" label={t('courseWizard.recommendationsLabel')} error={errors.debouches?.message}>
         <div>
           <textarea
             rows={3}
             className={TEXTAREA_CLASSES}
-            placeholder={`Recommandé : Avoir 1 an de pratique instrumentale\nDébouché : Accompagnateur de chorale`}
+            placeholder={t('courseWizard.recommendationsPlaceholder')}
             {...register('debouches')}
           />
-          <p className="mt-1 font-sans text-xs text-ink-faint">Saisissez un prérequis, une recommandation ou un débouché par ligne.</p>
+          <p className="mt-1 font-sans text-xs text-ink-faint">{t('courseWizard.recommendationsHelp')}</p>
         </div>
       </Field>
     </div>

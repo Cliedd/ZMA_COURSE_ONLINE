@@ -7,9 +7,15 @@ export const SUPPORTED_LOCALES = ['fr', 'en'] as const
 export type Locale = (typeof SUPPORTED_LOCALES)[number]
 
 export const LOCALE_STORAGE_KEY = 'zma-locale'
+const localeCodes: Record<Locale, string> = { en: 'en-US', fr: 'fr-FR' }
 
 function isSupportedLocale(value: string | null): value is Locale {
   return value !== null && (SUPPORTED_LOCALES as readonly string[]).includes(value)
+}
+
+function currentLocale(): Locale {
+  const language = i18next.resolvedLanguage || i18next.language || 'en'
+  return language.startsWith('fr') ? 'fr' : 'en'
 }
 
 function readStoredLocale(): Locale {
@@ -30,16 +36,28 @@ void i18next.use(initReactI18next).init({
 
 export const i18n = i18next
 
-/** Change la langue active et persiste le choix pour les prochaines sessions. */
-export function setLocale(next: Locale): void {
-  localStorage.setItem(LOCALE_STORAGE_KEY, next)
-  void i18next.changeLanguage(next)
+function syncDocumentLocale(language = currentLocale()): void {
+  if (typeof document === 'undefined') return
+
+  document.documentElement.lang = language
+  document.title = i18next.t('document.title', { lng: language })
+  document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    ?.setAttribute('content', i18next.t('document.description', { lng: language }))
 }
 
-const locale = (): string => i18next.language || 'en'
+i18next.on('languageChanged', (language) => {
+  syncDocumentLocale(language.startsWith('fr') ? 'fr' : 'en')
+})
+syncDocumentLocale()
+
+/** Change la langue active, synchronise le document et persiste le choix. */
+export async function setLocale(next: Locale): Promise<void> {
+  if (typeof localStorage !== 'undefined') localStorage.setItem(LOCALE_STORAGE_KEY, next)
+  await i18next.changeLanguage(next)
+}
 
 export function formatPrice(amount: number): string {
-  return new Intl.NumberFormat(locale(), {
+  return new Intl.NumberFormat(localeCodes[currentLocale()], {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
@@ -47,14 +65,33 @@ export function formatPrice(amount: number): string {
 }
 
 export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso))
+  return new Intl.DateTimeFormat(localeCodes[currentLocale()], {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(iso))
+}
+
+export function formatDateTime(iso: string): string {
+  return new Intl.DateTimeFormat(localeCodes[currentLocale()], {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(iso))
+}
+
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat(localeCodes[currentLocale()]).format(value)
 }
 
 export function formatDuration(hours: number): string {
-  // Formatage manuel volontaire ici (contrairement à formatPrice/formatDate qui passent
-  // par Intl). Intl.NumberFormat({style:'unit'}) insère une espace fine insécable U+202F
-  // invisible entre le nombre et l'unité — source de bugs de comparaison de chaînes et de
-  // recherche, pour aucun gain sur un simple « 42 h ». On garde une espace ordinaire, stable.
-  if (hours < 1) return `${Math.round(hours * 60)} min`
-  return `${Math.round(hours)} h`
+  const isMinutes = hours < 1
+  return new Intl.NumberFormat(localeCodes[currentLocale()], {
+    style: 'unit',
+    unit: isMinutes ? 'minute' : 'hour',
+    unitDisplay: 'short',
+    maximumFractionDigits: 0,
+  }).format(isMinutes ? Math.round(hours * 60) : Math.round(hours))
 }

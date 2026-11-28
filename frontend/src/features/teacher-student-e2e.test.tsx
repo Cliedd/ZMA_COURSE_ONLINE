@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { http, HttpResponse } from 'msw'
 import { I18nextProvider } from 'react-i18next'
-import { i18n } from '@/shared/config/i18n'
+import { i18n, setLocale } from '@/shared/config/i18n'
 import { mswServer } from '@/test/msw'
 import { CourseWizardPage } from '@/pages/teacher-course-new'
 import { CourseEditorPage } from '@/pages/teacher-course-edit'
@@ -49,9 +49,10 @@ function renderWithProviders(ui: React.ReactNode, initialRoute = '/') {
 }
 
 describe('Teacher Course Publish & Student Learning E2E Flow', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useAuthStore.getState().logout()
     localStorage.clear()
+    await setLocale('fr')
   })
 
   afterEach(() => {
@@ -102,7 +103,7 @@ describe('Teacher Course Publish & Student Learning E2E Flow', () => {
     await userEvent.click(nextBtn)
 
     // Étape 2 : Description
-    await screen.findByText(/étape 2\/2/i)
+    await screen.findByText(/étape 2 sur 2/i)
     const shortDesc = screen.getByLabelText(/résumé|description courte/i)
     await userEvent.type(shortDesc, 'Apprenez les bases du solfège')
 

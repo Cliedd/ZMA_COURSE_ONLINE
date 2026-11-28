@@ -1,5 +1,6 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
+import { useTranslation } from "react-i18next"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -39,7 +40,9 @@ interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof Dialog
 }
 
 const SheetContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, SheetContentProps>(
-  ({ side = "bottom", showClose = true, className, children, ...props }, ref) => (
+  ({ side = "bottom", showClose = true, className, children, ...props }, ref) => {
+    const { t } = useTranslation()
+    return (
     <SheetPortal>
       <SheetOverlay />
       <DialogPrimitive.Content
@@ -59,12 +62,13 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Co
         {showClose && (
           <DialogPrimitive.Close className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground">
             <X className="h-4 w-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t('accessibility.close')}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
     </SheetPortal>
-  )
+    )
+  }
 )
 SheetContent.displayName = DialogPrimitive.Content.displayName
 

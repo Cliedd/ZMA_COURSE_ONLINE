@@ -2,19 +2,21 @@ import { Skeleton } from '@/shared/ui'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useAdminUsers } from '@/entities/admin-user'
 import { UserRow } from './UserRow'
+import { useTranslation } from 'react-i18next'
 
 /** Gestion des utilisateurs : rôles et suspension de compte. */
 export function AdminUsersPage() {
+  const { t } = useTranslation()
   const { data, isLoading, isError } = useAdminUsers()
   const users = data?.content ?? []
 
   return (
     <div>
-      <Breadcrumb items={[{ label: 'Administration', to: '/admin' }, { label: 'Utilisateurs' }]} />
+      <Breadcrumb items={[{ label: t('adminOverview.breadcrumb'), to: '/admin' }, { label: t('adminUsers.breadcrumb') }]} />
       <div className="container py-8">
-        <h1 className="font-serif text-h1 text-ink">Gestion des utilisateurs</h1>
+        <h1 className="font-serif text-h1 text-ink">{t('adminUsers.title')}</h1>
         <p className="mt-1 font-sans text-body text-ink-muted">
-          {isLoading ? 'Chargement…' : `${data?.totalElements ?? 0} utilisateur(s) au total.`}
+          {isLoading ? t('adminUsers.loading') : t('adminUsers.total', { count: data?.totalElements ?? 0 })}
         </p>
 
         <div className="mt-8">
@@ -29,12 +31,12 @@ export function AdminUsersPage() {
           ) : isError ? (
             <div className="border border-line bg-surface p-8 text-center">
               <p className="font-sans text-body text-danger">
-                Impossible de charger les utilisateurs.
+                {t('adminUsers.loadError')}
               </p>
             </div>
           ) : users.length === 0 ? (
             <div className="border border-line bg-surface p-12 text-center">
-              <p className="font-serif text-h3 text-ink">Aucun utilisateur trouvé.</p>
+              <p className="font-serif text-h3 text-ink">{t('adminUsers.empty')}</p>
             </div>
           ) : (
             <ul className="space-y-3">

@@ -1,6 +1,7 @@
 import axios from 'axios'
 import type { AxiosError, AxiosRequestConfig, AxiosInstance } from 'axios'
 import type { ZodType, ZodTypeDef } from 'zod'
+import { i18n } from '@/shared/config/i18n'
 
 /** Forme unique d'erreur dans toute l'application. */
 export class AppError extends Error {
@@ -74,13 +75,13 @@ interface ErrorBody {
 
 function toAppError(error: AxiosError<ErrorBody>): AppError {
   if (!error.response) {
-    return new AppError(0, 'NETWORK', 'Connexion impossible. Vérifiez votre réseau et réessayez.')
+    return new AppError(0, 'NETWORK', i18n.t('error.network'))
   }
   const { status, data } = error.response
   return new AppError(
     status,
     data?.code ?? `HTTP_${status}`,
-    data?.message ?? 'Une erreur est survenue.',
+    data?.message ?? i18n.t('error.generic'),
     data?.fieldErrors,
   )
 }
@@ -128,7 +129,7 @@ async function request<T>(config: AxiosRequestConfig, schema?: ZodType<T, ZodTyp
     throw new AppError(
       200,
       'SCHEMA_MISMATCH',
-      `Réponse inattendue du serveur pour ${config.url ?? 'la requête'}.`,
+      i18n.t('error.schemaMismatch', { url: config.url ?? (i18n.language.startsWith('fr') ? 'la requête' : 'the request') }),
     )
   }
   return parsed.data

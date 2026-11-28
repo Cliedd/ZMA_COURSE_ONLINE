@@ -1,10 +1,11 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, it, expect } from 'vitest'
+import { beforeEach, describe, it, expect } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { http, HttpResponse } from 'msw'
 import { mswServer } from '@/test/msw'
+import { setLocale } from '@/shared/config/i18n'
 import { CourseWizard } from './ui/CourseWizard'
 
 const API = 'http://localhost/api/v1'
@@ -27,16 +28,20 @@ function renderWizard() {
 }
 
 describe('CourseWizard Component', () => {
+  beforeEach(async () => {
+    await setLocale('fr')
+  })
+
   it('affiche la première étape par défaut et bloque le passage si le titre est vide', async () => {
     renderWizard()
 
-    expect(screen.getByText(/étape 1\/2/i)).toBeInTheDocument()
+    expect(screen.getByText(/étape 1 sur 2/i)).toBeInTheDocument()
 
     const btnNext = screen.getByRole('button', { name: /suivant/i })
     await userEvent.click(btnNext)
 
-    expect(await screen.findByText(/le titre est obligatoire/i)).toBeInTheDocument()
-    expect(screen.getByText(/étape 1\/2/i)).toBeInTheDocument()
+    expect(await screen.findByText(/le titre du cours est obligatoire/i)).toBeInTheDocument()
+    expect(screen.getByText(/étape 1 sur 2/i)).toBeInTheDocument()
   })
 
   it('permet de naviguer sur les 2 étapes et de créer le cours avec succès', async () => {
@@ -65,7 +70,7 @@ describe('CourseWizard Component', () => {
     await userEvent.click(screen.getByRole('button', { name: /suivant/i }))
 
     // Étape 2 : Description
-    expect(await screen.findByText(/étape 2\/2/i)).toBeInTheDocument()
+    expect(await screen.findByText(/étape 2 sur 2/i)).toBeInTheDocument()
     await userEvent.type(screen.getByLabelText(/résumé|description courte/i), "Apprenez les bases de l'harmonie jazz.")
 
     // Soumission
@@ -87,12 +92,12 @@ describe('CourseWizard Component', () => {
     await userEvent.click(screen.getByRole('button', { name: /suivant/i }))
 
     // Étape 2 : Tente de valider sans remplir la description courte
-    expect(await screen.findByText(/étape 2\/2/i)).toBeInTheDocument()
+    expect(await screen.findByText(/étape 2 sur 2/i)).toBeInTheDocument()
     const btnSubmit = screen.getByRole('button', { name: /créer le cours/i })
     await userEvent.click(btnSubmit)
 
     // L'utilisateur reste à l'étape 2 avec un message d'erreur
-    expect(screen.getByText(/étape 2\/2/i)).toBeInTheDocument()
+    expect(screen.getByText(/étape 2 sur 2/i)).toBeInTheDocument()
     expect(await screen.findByText(/la description courte est obligatoire/i)).toBeInTheDocument()
   })
 })

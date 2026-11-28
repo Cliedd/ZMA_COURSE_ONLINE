@@ -1,4 +1,6 @@
 import { Trash2, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { formatDateTime } from '@/shared/config/i18n'
 import type { Announcement } from '@/entities/announcement'
 
 export function AnnouncementCard({
@@ -10,13 +12,8 @@ export function AnnouncementCard({
   onDelete: () => void
   deleting: boolean
 }) {
-  const date = new Date(msg.sentAt).toLocaleString('fr-FR', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
+  const { t } = useTranslation()
+  const date = formatDateTime(msg.sentAt)
 
   return (
     <article className="rounded border border-line bg-surface p-5">
@@ -31,7 +28,7 @@ export function AnnouncementCard({
         </div>
         <button
           type="button"
-          aria-label="Supprimer l'annonce"
+          aria-label={t('announcements.delete')}
           onClick={onDelete}
           disabled={deleting}
           className="shrink-0 rounded p-1.5 text-ink-muted hover:text-danger disabled:opacity-40"

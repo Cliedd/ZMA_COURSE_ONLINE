@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Input, Button } from '@/shared/ui'
 import type { CurriculumSection, CurriculumLesson } from '@/entities/course'
 import { LessonMediaUpload } from './LessonMediaUpload'
@@ -27,6 +28,7 @@ interface SectionRowProps {
 
 /** Une section du programme : titre, liste de leçons, ajout/retrait local. */
 function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemoveLesson, onChangeLesson }: SectionRowProps) {
+  const { t } = useTranslation()
   const [lessonDraft, setLessonDraft] = useState('')
 
   const addLesson = () => {
@@ -42,13 +44,13 @@ function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemo
         <Input
           value={section.title}
           onChange={(e) => onRename(e.target.value)}
-          placeholder="Titre de la section"
-          aria-label="Titre de la section"
+          placeholder={t('curriculum.sectionTitle')}
+          aria-label={t('curriculum.sectionTitle')}
         />
         <button
           type="button"
           onClick={onRemove}
-          aria-label="Supprimer la section"
+          aria-label={t('curriculum.removeSection')}
           className="inline-flex min-h-touch items-center px-2 font-sans text-sm text-danger"
         >
           ✕
@@ -61,8 +63,8 @@ function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemo
             <Input
               value={lesson.title}
               onChange={(e) => onChangeLesson(index, { ...lesson, title: e.target.value })}
-              placeholder="Titre de la leçon"
-              aria-label="Titre de la leçon"
+              placeholder={t('curriculum.lessonTitle')}
+              aria-label={t('curriculum.lessonTitle')}
               className="min-w-0 flex-1"
             />
             <div className="flex items-center gap-2">
@@ -71,7 +73,7 @@ function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemo
                 <Link
                   to={`/teacher/courses/${courseId}/lessons/${lesson.id}/quiz`}
                   className="inline-flex min-h-touch items-center rounded border border-line px-2 font-sans text-xs font-medium text-ink hover:bg-surface transition-colors"
-                  title="Gérer le quiz de cette leçon"
+                  title={t('curriculum.manageQuiz')}
                 >
                   Quiz
                 </Link>
@@ -79,7 +81,7 @@ function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemo
               <button
                 type="button"
                 onClick={() => onRemoveLesson(index)}
-                aria-label="Supprimer la leçon"
+                aria-label={t('curriculum.removeLesson')}
                 className="inline-flex min-h-touch items-center px-2 font-sans text-sm text-danger"
               >
                 ✕
@@ -93,11 +95,11 @@ function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemo
         <Input
           value={lessonDraft}
           onChange={(e) => setLessonDraft(e.target.value)}
-          placeholder="Nouvelle leçon"
-          aria-label="Nouvelle leçon"
+          placeholder={t('curriculum.newLesson')}
+          aria-label={t('curriculum.newLesson')}
         />
         <Button type="button" variant="secondary" size="sm" onClick={addLesson}>
-          + Leçon
+          + {t('curriculum.addLesson')}
         </Button>
       </div>
     </li>
@@ -106,6 +108,7 @@ function SectionRow({ section, courseId, onRename, onRemove, onAddLesson, onRemo
 
 /** Éditeur du programme d'un cours : sections et leçons, contrôlé par `sections`/`onChange`. */
 export function CurriculumEditor({ sections, onChange, courseId }: { sections: CurriculumSection[]; onChange: (sections: CurriculumSection[]) => void; courseId?: string }) {
+  const { t } = useTranslation()
   const addSection = () => {
     onChange([...sections, { id: makeSectionId(), title: '', lessons: [] }])
   }
@@ -137,14 +140,14 @@ export function CurriculumEditor({ sections, onChange, courseId }: { sections: C
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-serif text-h3 text-ink">Programme du cours</h2>
+        <h2 className="font-serif text-h3 text-ink">{t('curriculum.title')}</h2>
         <Button type="button" variant="secondary" size="sm" onClick={addSection}>
-          + Section
+          + {t('curriculum.addSection')}
         </Button>
       </div>
 
       {sections.length === 0 && (
-        <p className="font-sans text-sm text-ink-muted">Aucune section pour l'instant.</p>
+        <p className="font-sans text-sm text-ink-muted">{t('curriculum.empty')}</p>
       )}
 
       <ul className="flex flex-col gap-4">

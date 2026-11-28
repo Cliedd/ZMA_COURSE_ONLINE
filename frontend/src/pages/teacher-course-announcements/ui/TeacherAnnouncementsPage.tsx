@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Megaphone, ChevronLeft } from 'lucide-react'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { Skeleton } from '@/shared/ui'
@@ -16,6 +17,7 @@ import { AnnouncementCard } from './AnnouncementCard'
 import { ComposeForm } from './ComposeForm'
 
 export function TeacherAnnouncementsPage() {
+  const { t } = useTranslation()
   const { courseId } = useParams<{ courseId: string }>()
 
   const { data: course, isLoading: courseLoading } = useCourseById(courseId)
@@ -69,7 +71,7 @@ export function TeacherAnnouncementsPage() {
   if (loading) {
     return (
       <div>
-        <Breadcrumb items={[{ label: 'Annonces du cours' }]} />
+        <Breadcrumb items={[{ label: t('announcements.breadcrumb') }]} />
         <div className="container py-8 space-y-4">
           <Skeleton className="h-8 w-1/2" />
           <Skeleton className="h-32 w-full" />
@@ -83,8 +85,8 @@ export function TeacherAnnouncementsPage() {
     <div>
       <Breadcrumb
         items={[
-          { label: course?.title ?? 'Cours', to: `/teacher/courses/${courseId}/edit` },
-          { label: 'Annonces' },
+          { label: course?.title ?? t('announcements.course'), to: `/teacher/courses/${courseId}/edit` },
+          { label: t('announcements.title') },
         ]}
       />
       <div className="container py-8">
@@ -94,20 +96,20 @@ export function TeacherAnnouncementsPage() {
             className="inline-flex items-center gap-1 font-sans text-sm text-ink-muted hover:text-ink"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden />
-            Retour à l&apos;éditeur
+            {t('announcements.backToEditor')}
           </Link>
         </div>
 
         <h1 className="font-serif text-h1 text-ink flex items-center gap-3">
           <Megaphone className="h-7 w-7 text-accent shrink-0" aria-hidden />
-          Annonces&nbsp;&mdash;&nbsp;{course?.title}
+          {t('announcements.title')}&nbsp;&mdash;&nbsp;{course?.title}
         </h1>
         <p className="mt-2 font-sans text-sm text-ink-muted">
-          Publiez des annonces visibles par tous les étudiants inscrits à ce cours.
+          {t('announcements.subtitle')}
         </p>
 
         <section className="mt-8 rounded border border-line bg-surface p-6">
-          <h2 className="font-serif text-h3 text-ink mb-4">Nouvelle annonce</h2>
+          <h2 className="font-serif text-h3 text-ink mb-4">{t('announcements.new')}</h2>
           <ComposeForm
             onSubmit={handlePost}
             isPending={postAnnouncement.isPending || postingWithCreate}
@@ -116,7 +118,7 @@ export function TeacherAnnouncementsPage() {
 
         <section className="mt-8">
           <h2 className="font-serif text-h3 text-ink mb-4">
-            Annonces publiées
+            {t('announcements.published')}
             {sorted.length > 0 && (
               <span className="ml-2 font-sans text-sm font-normal text-ink-muted">
                 ({sorted.length})
@@ -131,7 +133,7 @@ export function TeacherAnnouncementsPage() {
             </div>
           ) : sorted.length === 0 ? (
             <p className="font-sans text-sm text-ink-muted py-6 text-center border border-line rounded bg-surface">
-              Aucune annonce pour ce cours. Publiez-en une ci-dessus.
+              {t('announcements.empty')}
             </p>
           ) : (
             <div className="space-y-3">

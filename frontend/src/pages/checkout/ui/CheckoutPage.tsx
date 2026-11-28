@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { ShieldCheck } from 'lucide-react'
 import { Skeleton, Button, Input } from '@/shared/ui'
-import { courseApi, courseKeys } from '@/entities/course'
+import { courseApi, courseKeys, localizeOfficialCourse } from '@/entities/course'
 import { useCheckout } from '@/entities/payment'
 import type { PaymentProvider } from '@/entities/payment'
 import { formatPrice } from '@/shared/config/i18n'
@@ -58,6 +58,8 @@ export function CheckoutPage() {
   if (isLoading) return <div className="container py-16"><Skeleton className="h-64 w-full max-w-lg" /></div>
   if (!course) return <div className="container py-16"><p className="font-serif text-h2 text-ink">{t('checkout.notFound')}</p></div>
 
+  const displayCourse = localizeOfficialCourse(course)
+
   if (freeCourseDone) {
     return (
       <div className="container flex flex-col items-start gap-4 py-16">
@@ -75,7 +77,7 @@ export function CheckoutPage() {
       <h1 className="font-serif text-h1 text-ink">{t('checkout.title')}</h1>
       <div className="mt-8 border border-line bg-surface p-6">
         <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent-ink">{t('checkout.course')}</p>
-        <p className="mt-1 font-serif text-h3 text-ink">{course.title}</p>
+        <p className="mt-1 font-serif text-h3 text-ink">{displayCourse.title}</p>
         <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
           <span className="font-sans text-sm text-ink-muted">{t('checkout.price')}</span>
           <span className="font-serif text-h2 text-ink">{formatPrice(course.price)}</span>

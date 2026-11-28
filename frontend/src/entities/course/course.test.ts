@@ -4,6 +4,8 @@ import { mswServer } from '@/test/msw'
 import { courseSchema } from './model/course.schema'
 import { courseApi } from './api/courseApi'
 import { courseSkills, courseOutcomes, courseCurriculum, curriculumLessonCount } from './lib/parseCourse'
+import { localizeOfficialCourse } from './lib/localizeOfficialCourse'
+import { i18n } from '@/shared/config/i18n'
 import { AppError } from '@/shared/api/http'
 
 const API = 'http://localhost/api/v1'
@@ -59,6 +61,40 @@ describe('parseCourse', () => {
     expect(sections).toHaveLength(2)
     expect(sections[0]!.lessons).toMatchObject([{ title: 'A', mediaId: null }, { title: 'B', mediaId: null }])
     expect(curriculumLessonCount(sections)).toBe(3)
+  })
+})
+
+describe('localizeOfficialCourse', () => {
+  it('localise les cours officiels uniquement pour l’affichage en français', async () => {
+    const originalLanguage = i18n.resolvedLanguage ?? 'en'
+    const course = courseSchema.parse({
+      ...minimalCourse,
+      slug: 'licence-interpretation-instrumentale',
+      title: "Bachelor's in Instrumental Performance",
+      description: 'Original catalog description',
+      shortDescription: 'Original summary',
+    })
+
+    await i18n.changeLanguage('fr')
+    const localized = localizeOfficialCourse(course)
+    await i18n.changeLanguage(originalLanguage)
+
+    expect(localized.title).toBe('Licence en interprétation instrumentale')
+    expect(localized.description).toContain('grandes académies du monde')
+    expect(localized.shortDescription).not.toBe(course.shortDescription)
+    expect(course.title).toBe("Bachelor's in Instrumental Performance")
+    expect(course.description).toBe('Original catalog description')
+  })
+
+  it('ne modifie pas les cours créés par les enseignants', async () => {
+    const originalLanguage = i18n.resolvedLanguage ?? 'en'
+    const course = courseSchema.parse({ ...minimalCourse, title: 'Cours de piano personnalisé' })
+
+    await i18n.changeLanguage('fr')
+    const localized = localizeOfficialCourse(course)
+    await i18n.changeLanguage(originalLanguage)
+
+    expect(localized).toBe(course)
   })
 })
 

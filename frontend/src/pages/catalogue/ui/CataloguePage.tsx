@@ -128,8 +128,9 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
 }
 
 function Pagination({ page, totalPages, onPage }: { page: number; totalPages: number; onPage: (p: number) => void }) {
+  const { t } = useTranslation()
   return (
-    <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Pagination">
+    <nav className="mt-10 flex items-center justify-center gap-2" aria-label={t('pagination.label')}>
       {Array.from({ length: totalPages }).map((_, i) => {
         const p = i + 1
         return (

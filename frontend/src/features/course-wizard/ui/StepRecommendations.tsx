@@ -1,4 +1,5 @@
 import type { UseFormReturn } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Field } from '@/shared/ui'
 import type { WizardFormValues } from '../model/useWizardForm'
 
@@ -7,49 +8,50 @@ const TEXTAREA_CLASSES =
 
 /** Étape 3 : compétences visées et recommandations / prérequis / débouchés du cours. */
 export function StepRecommendations({ form }: { form: UseFormReturn<WizardFormValues> }) {
+  const { t } = useTranslation()
   const { register, formState: { errors } } = form
 
   return (
     <div className="space-y-5">
       <div className="space-y-1">
-        <h2 className="font-serif text-h2 text-ink">Compétences & Recommandations</h2>
+        <h2 className="font-serif text-h2 text-ink">{t('courseWizard.stepRecommendationsTitle')}</h2>
         <p className="font-sans text-sm text-ink-muted">
-          Définissez les compétences visées, prérequis et recommandations d'orientation pour vos étudiants.
+          {t('courseWizard.stepRecommendationsBody')}
         </p>
       </div>
 
       <Field
         name="skills"
-        label="Compétences visées (Ce que les étudiants vont apprendre)"
+        label={t('courseWizard.skillsLabel')}
         error={errors.skills?.message}
       >
         <div>
           <textarea
             rows={4}
             className={TEXTAREA_CLASSES}
-            placeholder={`Maîtriser la lecture de partition en clé de Sol et Fa\nAccompagner une mélodie au piano en direct\nComprendre les cadences et la structure harmonique`}
+            placeholder={t('courseWizard.stepRecommendationsPlaceholder')}
             {...register('skills')}
           />
           <p className="mt-1 font-sans text-xs text-ink-faint">
-            Saisissez une compétence par ligne.
+            {t('courseWizard.skillsHelp')}
           </p>
         </div>
       </Field>
 
       <Field
         name="debouches"
-        label="Recommandations, prérequis & débouchés"
+        label={t('courseWizard.recommendationsLabel')}
         error={errors.debouches?.message}
       >
         <div>
           <textarea
             rows={4}
             className={TEXTAREA_CLASSES}
-            placeholder={`Recommandé : Avoir des notions fondamentales de solfège\nPublic cible : Étudiants en cycle préparatoire ou supérieur\nDébouchés : Accompagnateur de chorale, Enseignant d'éveil musical`}
+            placeholder={t('courseWizard.recommendationsPlaceholder')}
             {...register('debouches')}
           />
           <p className="mt-1 font-sans text-xs text-ink-faint">
-            Saisissez une recommandation, un prérequis ou un débouché par ligne.
+            {t('courseWizard.stepRecommendationsHelp')}
           </p>
         </div>
       </Field>

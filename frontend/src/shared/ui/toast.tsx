@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2, AlertCircle, Info, AlertTriangle, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useToastStore, type ToastItem } from './toast-store'
 
 function Toast({ item }: { item: ToastItem }) {
+  const { t } = useTranslation()
   const removeToast = useToastStore((s) => s.removeToast)
 
   useEffect(() => {
@@ -47,7 +49,7 @@ function Toast({ item }: { item: ToastItem }) {
       <button
         onClick={() => removeToast(item.id)}
         className="rounded p-1 text-ink-faint hover:bg-line hover:text-ink transition-colors"
-        aria-label="Fermer la notification"
+        aria-label={t('accessibility.close')}
       >
         <X className="h-4 w-4" />
       </button>
@@ -56,11 +58,12 @@ function Toast({ item }: { item: ToastItem }) {
 }
 
 export function ToastContainer() {
+  const { t } = useTranslation()
   const toasts = useToastStore((s) => s.toasts)
 
   return (
     <div
-      aria-label="Notifications"
+      aria-label={t('accessibility.notifications')}
       className="pointer-events-none fixed top-4 right-4 z-50 flex flex-col gap-2 p-4 sm:max-w-md"
     >
       <AnimatePresence mode="sync">

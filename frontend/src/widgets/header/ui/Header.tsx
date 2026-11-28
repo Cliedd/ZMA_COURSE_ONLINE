@@ -13,13 +13,13 @@ import { setLocale, type Locale } from '@/shared/config/i18n'
 /** Petit sélecteur de langue FR/EN, aligné sur le style du bascule de thème. */
 function LocaleSwitch() {
   const { t, i18n: i18nInstance } = useTranslation()
-  const current = (i18nInstance.language?.slice(0, 2) as Locale) || 'fr'
+  const current: Locale = i18nInstance.resolvedLanguage?.startsWith('fr') ? 'fr' : 'en'
   const other: Locale = current === 'fr' ? 'en' : 'fr'
 
   return (
     <button
       type="button"
-      onClick={() => setLocale(other)}
+      onClick={() => void setLocale(other)}
       aria-label={t('localeSwitch.switchTo', { lang: t(`localeSwitch.${other}`) })}
       title={t('localeSwitch.switchTo', { lang: t(`localeSwitch.${other}`) })}
       className="flex min-h-touch min-w-touch items-center justify-center gap-1 rounded-full border border-line px-2.5 font-sans text-xs font-bold uppercase text-ink hover:border-ink/40 transition-colors"
@@ -184,7 +184,7 @@ export function Header() {
           <img src="/brand/ztf-logo.png" alt={t('brand.name')} width={132} height={44} className="h-11 w-auto" />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t('nav.primaryNavigation')} className="hidden items-center gap-1 md:flex">
           <TrainingsMenu />
           <Link
             to="/teachers"

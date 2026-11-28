@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useReducedMotion } from 'framer-motion'
 import { useUserCount } from '@/entities/user'
 import { BlurFade, Skeleton } from '@/shared/ui'
+import { formatNumber } from '@/shared/config/i18n'
 
 const COUNT_UP_DURATION_MS = 1400
 
@@ -59,7 +60,7 @@ export function SignupCounterSection() {
 
   const target = data?.count ?? 0
   const animated = useCountUp(target, !isPending && !isError)
-  const displayValue = new Intl.NumberFormat().format(animated)
+  const displayValue = formatNumber(animated)
 
   return (
     <section className="border-t border-line bg-paper">

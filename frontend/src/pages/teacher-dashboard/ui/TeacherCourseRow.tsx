@@ -2,17 +2,19 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { MessageSquare } from 'lucide-react'
 import { Badge } from '@/shared/ui'
-import type { Course } from '@/entities/course'
+import { localizeOfficialCourse, type Course } from '@/entities/course'
+import { departmentLabel, levelLabel } from '@/shared/config/navigation'
 
 /** Une ligne de la liste des cours de l'enseignant. */
 export function TeacherCourseRow({ course }: { course: Course }) {
   const { t } = useTranslation()
+  const displayCourse = localizeOfficialCourse(course)
   return (
     <li className="flex items-center justify-between border border-line bg-surface p-4">
       <div>
-        <p className="font-serif text-h3 text-ink">{course.title}</p>
+        <p className="font-serif text-h3 text-ink">{displayCourse.title}</p>
         <p className="font-sans text-eyebrow text-accent-ink">
-          {course.level} · {course.department}
+          {levelLabel(t, course.level)} · {departmentLabel(t, course.department)}
         </p>
       </div>
       <div className="flex items-center gap-4">
@@ -23,7 +25,7 @@ export function TeacherCourseRow({ course }: { course: Course }) {
           to={`/teacher/courses/${course.id}/quiz-stats`}
           className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2"
         >
-          Stats quiz
+          {t('teacherDashboard.quizStats')}
         </Link>
         <Link
           to={`/chat/${course.id}`}

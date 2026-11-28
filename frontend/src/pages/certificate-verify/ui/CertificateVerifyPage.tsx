@@ -7,15 +7,14 @@ import { Skeleton, Button, Field, Input } from '@/shared/ui'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useVerifyCertificate } from '@/entities/enrollment'
 import { AppError } from '@/shared/api/http'
-import { i18n } from '@/shared/config/i18n'
+import { formatDate } from '@/shared/config/i18n'
 
 /** Formate une date ISO selon la langue active, sans dépendance externe. */
 function formatIssuedAt(isoDate: string | null): string {
   if (!isoDate) return ''
   const parsed = new Date(isoDate)
   if (Number.isNaN(parsed.getTime())) return isoDate
-  const locale = i18n.language === 'en' ? 'en-US' : 'fr-FR'
-  return parsed.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
+  return formatDate(isoDate)
 }
 
 /**

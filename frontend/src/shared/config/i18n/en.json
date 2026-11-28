@@ -3,6 +3,17 @@
     "name": "ZTF Music Academy",
     "tagline": "Institution of higher education"
   },
+  "document": {
+    "title": "ZTF Music Academy — Higher music education",
+    "description": "Professional music education in performance, composition, music technology, teacher training and musicology."
+  },
+  "accessibility": {
+    "close": "Close",
+    "notifications": "Notifications"
+  },
+  "common": {
+    "loading": "Loading…"
+  },
   "nav": {
     "catalogue": "Courses",
     "academy": "The Academy",
@@ -15,6 +26,7 @@
     "mySpace": "My space",
     "openMenu": "Open menu",
     "menu": "Navigation",
+    "primaryNavigation": "Primary navigation",
     "skipToContent": "Skip to content",
     "mobile": {
       "home": "Home",
@@ -22,6 +34,7 @@
       "myCourses": "My courses",
       "profile": "Profile"
     },
+    "account": "Account",
     "dashboard": "Dashboard",
     "myCourses": "My courses",
     "teacherSpace": "Teacher space",
@@ -69,8 +82,11 @@
   },
   "error": {
     "title": "Something went wrong",
+    "errorLabel": "Error",
+    "generic": "Something went wrong.",
     "retry": "Try again",
-    "network": "Connection failed. Check your network and try again."
+    "network": "Connection failed. Check your network and try again.",
+    "schemaMismatch": "Unexpected server response for {{url}}."
   },
   "update": {
     "title": "New version available",
@@ -133,6 +149,10 @@
     "backCatalogue": "Back to the shop",
     "noReviews": "No reviews yet.",
     "outcomes": "Career paths"
+  },
+  "duration": {
+    "hours": "{{count}} hr",
+    "minutes": "{{count}} min"
   },
   "home": {
     "eyebrow": "Institution of higher education",
@@ -357,7 +377,10 @@
     "forgotToastTitle": "Request sent",
     "forgotToastBody": "If that email exists, a reset link has been sent to it.",
     "genericError": "Login error",
-    "errorToastTitle": "Error"
+    "errorToastTitle": "Error",
+    "resendSuccess": "Verification email sent again. Check your inbox.",
+    "resendError": "Unable to resend the email. Try again in a few moments.",
+    "resendVerification": "Resend verification email"
   },
   "resetPassword": {
     "title": "Password reset",
@@ -457,7 +480,8 @@
     "courseLoadError": "Course not found",
     "courseLoadErrorDetail": "This course is no longer available. It may have been moved or removed. Check your learning space or browse the catalogue.",
     "backToCourses": "My courses",
-    "browseCatalogue": "Catalogue"
+    "browseCatalogue": "Catalogue",
+    "announcements": "Announcements"
   },
   "teacherDashboard": {
     "breadcrumb": "My courses",
@@ -473,9 +497,17 @@
     "published": "Published",
     "draft": "Draft",
     "edit": "Edit",
-    "chat": "Messaging"
+    "chat": "Messaging",
+    "quizStats": "Quiz stats"
   },
   "courseEditor": {
+    "editTitle": "Edit course",
+    "notFound": "This course can't be found.",
+    "accessDenied": "Access denied. This course doesn't belong to you.",
+    "saveError": "Unable to save the course.",
+    "announcements": "Announcements",
+    "announcementDescription": "Post announcements for your students (course updates, assignments, reminders…).",
+    "manageAnnouncements": "Manage announcements",
     "chat": "Messaging channel",
     "chatDescription": "Exchange directly with your enrolled students.",
     "openChat": "Open channel",
@@ -491,6 +523,191 @@
       "errorAuth": "You are not allowed to upload this video. Try signing in again.",
       "errorServer": "The server rejected the upload. Please try again in a moment."
     }
+  },
+  "courseForm": {
+    "title": "Course information",
+    "titleLabel": "Title",
+    "titleRequired": "A title is required.",
+    "shortDescription": "Short description",
+    "shortDescriptionRequired": "A short description is required.",
+    "description": "Full description",
+    "price": "Price (USD)",
+    "pricePositive": "Price must be zero or more.",
+    "level": "Level",
+    "department": "Department",
+    "duration": "Duration (hours)",
+    "ects": "ECTS credits",
+    "skills": "Skills covered (one per line)",
+    "skillsPlaceholder": "Music reading\nPiano accompaniment",
+    "outcomes": "Recommendations, prerequisites & career paths (one per line)",
+    "outcomesPlaceholder": "Prerequisite: Intermediate level\nCareer path: Accompanist",
+    "cover": "Course cover image",
+    "chooseCover": "Choose a course cover image",
+    "coverPreview": "Course cover preview",
+    "removeCover": "Remove course cover image",
+    "uploading": "Uploading… {{progress}}%",
+    "changePhoto": "Change image",
+    "chooseImage": "Choose an image",
+    "coverHint": "JPG, PNG or WebP · max 10 MB · recommended ratio 16:10",
+    "unsupportedImage": "Unsupported format. Choose a JPG, PNG or WebP image.",
+    "imageTooLarge": "Image is too large (10 MB maximum).",
+    "uploadSuccess": "Course cover uploaded.",
+    "uploadAuth": "Access denied. Sign in again.",
+    "uploadServer": "Server error. Try again later.",
+    "uploadFailed": "Upload failed. Check your connection.",
+    "save": "Save"
+  },
+  "courseWizard": {
+    "pageTitle": "New course",
+    "stepperLabel": "Course creation steps",
+    "stepLabel": "Step {{step}} of 2",
+    "basics": "Basic information",
+    "details": "Description & recommendations",
+    "courseTitle": "Course title",
+    "titlePlaceholder": "e.g. Jazz Harmony Fundamentals",
+    "selectDepartment": "— Select a department —",
+    "selectLevel": "— Select a level —",
+    "pricePlaceholder": "e.g. 49.99",
+    "shortSummaryPlaceholder": "A one-sentence summary",
+    "descriptionPlaceholder": "Describe what students will learn…",
+    "skillsLabel": "Skills covered (what students will learn)",
+    "skillsPlaceholder": "Read music in treble and bass clef\nAccompany melodies on piano",
+    "skillsHelp": "Enter one skill per line.",
+    "recommendationsLabel": "Recommendations, prerequisites & career paths",
+    "recommendationsPlaceholder": "Recommended: One year of instrumental practice\nCareer path: Choir accompanist",
+    "recommendationsHelp": "Enter one recommendation, prerequisite or career path per line.",
+    "stepRecommendationsTitle": "Skills & recommendations",
+    "stepRecommendationsBody": "Define the skills, prerequisites and career recommendations for your students.",
+    "stepRecommendationsPlaceholder": "Read music in treble and bass clef\nAccompany melodies on piano\nUnderstand cadences and harmonic structure",
+    "stepRecommendationsHelp": "Enter one recommendation, prerequisite or career path per line.",
+    "previous": "Previous",
+    "next": "Next",
+    "creating": "Creating…",
+    "create": "Create course",
+    "validationStep": "There are validation errors in step {{step}}. Correct them before submitting.",
+    "fixCurrentStep": "Correct the errors in this step before continuing.",
+    "fixBeforeNextStep": "Correct the errors before moving to the next step.",
+    "titleRequired": "A course title is required.",
+    "priceRequired": "A price is required.",
+    "priceInvalid": "Enter a valid price.",
+    "pricePositive": "Price must be greater than zero.",
+    "shortDescriptionRequired": "A short description is required.",
+    "durationPositive": "Duration must be zero or more.",
+    "ectsPositive": "ECTS credits must be zero or more."
+  },
+  "pagination": {
+    "label": "Pagination"
+  },
+  "curriculum": {
+    "title": "Course syllabus",
+    "addSection": "Add section",
+    "sectionTitle": "Section title",
+    "removeSection": "Delete section",
+    "lessonTitle": "Lesson title",
+    "manageQuiz": "Manage this lesson's quiz",
+    "removeLesson": "Delete lesson",
+    "newLesson": "New lesson",
+    "addLesson": "Add lesson",
+    "empty": "No sections yet."
+  },
+  "coursePublish": {
+    "status": "Status:",
+    "published": "Published",
+    "draft": "Draft",
+    "unpublish": "Unpublish",
+    "publish": "Publish",
+    "delete": "Delete course",
+    "deleteConfirm": "Permanently delete this course? This action cannot be undone."
+  },
+  "avatar": {
+    "tooLarge": "The photo must be smaller than 5 MB.",
+    "updated": "Profile photo updated.",
+    "uploadError": "Unable to upload the profile photo.",
+    "change": "Change profile photo",
+    "alt": "Profile photo"
+  },
+  "adminFinance": {
+    "breadcrumb": "Finance",
+    "title": "Financial overview",
+    "subtitle": "Revenue actually received (confirmed payments).",
+    "loadPaymentsError": "Unable to load payment statistics.",
+    "totalRevenue": "Total revenue collected (12 months)",
+    "successfulTransactions": "Successful transactions",
+    "catalogCourses": "Courses in catalogue",
+    "monthlyRevenue": "Revenue by month",
+    "noPayments": "No confirmed payments yet.",
+    "transactions": "{{count}} transactions",
+    "teacherPayouts": "Teacher payouts",
+    "teacherShare": "Teacher share: {{percent}}%",
+    "payoutsError": "Unable to load payouts.",
+    "noTeacherRevenue": "No teacher revenue yet.",
+    "sales": "{{count}} sales",
+    "totalRevenueLabel": "total revenue",
+    "estimatedRevenue": "Top potential revenue (catalogue estimate)",
+    "estimatedRevenueHint": "Price × enrolments — indicative only, separate from actual revenue above.",
+    "catalogueError": "Unable to load catalogue data.",
+    "noCourses": "No courses in the catalogue.",
+    "enrolled": "{{count}} enrolled"
+  },
+  "adminUsers": {
+    "breadcrumb": "Users",
+    "title": "User management",
+    "total": "{{count}} users in total.",
+    "loading": "Loading…",
+    "loadError": "Unable to load users.",
+    "empty": "No users found.",
+    "roleLabel": "Role for {{email}}",
+    "suspended": "Suspended",
+    "active": "Active",
+    "reactivate": "Reactivate",
+    "suspend": "Suspend"
+  },
+  "roles": {
+    "ADMIN": "Administrator",
+    "TEACHER": "Teacher",
+    "STUDENT": "Student"
+  },
+  "announcements": {
+    "breadcrumb": "Course announcements",
+    "course": "Course",
+    "title": "Announcements",
+    "subtitle": "Post announcements visible to all students enrolled in this course.",
+    "new": "New announcement",
+    "contentLabel": "Announcement content",
+    "placeholder": "Write your announcement…",
+    "publish": "Publish announcement",
+    "published": "Published announcements",
+    "empty": "No announcements for this course. Publish one above.",
+    "backToEditor": "Back to editor",
+    "delete": "Delete announcement"
+  },
+  "chat": {
+    "connection": {
+      "live": "Live",
+      "connecting": "Connecting…",
+      "offline": "Offline"
+    },
+    "conversations": "Conversations",
+    "noTeacherConversations": "No course conversations yet.",
+    "enrollToChat": "Enroll in a course to access chat.",
+    "edited": "edited",
+    "restricted": "Access restricted",
+    "enrollRequired": "You must be enrolled in this course to access chat.",
+    "enroll": "Enroll in this course",
+    "back": "Back",
+    "loading": "Loading…",
+    "activeChannel": "Active channel",
+    "teacher": "Teacher",
+    "noChannel": "No channel available",
+    "createChannelHint": "Create this course's channel to start the discussion.",
+    "channelSoon": "The course discussion channel will be available soon.",
+    "createChannel": "Create channel",
+    "noMessages": "No messages yet",
+    "firstMessage": "Be the first to write something!",
+    "guidelines": "This channel is for learning-related discussions with the teacher. Please be respectful.",
+    "messagePlaceholder": "Write a message…",
+    "send": "Send message",
+    "sendHint": "Enter to send · Shift+Enter for a new line"
   },
   "localeSwitch": {
     "label": "Language",
@@ -539,10 +756,24 @@
       "training": "Practice exam",
       "trainingHint": "Unlimited attempts",
       "exam": "Final exam",
-      "examHint": "Single attempt only"
+      "examHint": "Single attempt only",
+      "titlePlaceholder": "e.g. Module 1 final quiz",
+      "trainingDescription": "Unlimited attempts — students can retry until they pass",
+      "examDescription": "One attempt — final assessment",
+      "questionPlaceholder": "Question text…",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeQuestion": "Delete question",
+      "removeOption": "Remove option {{number}}",
+      "correctAnswer": "Correct answer",
+      "optionPlaceholder": "Option {{number}}…",
+      "correctAnswerHint": "● = correct answer (select it with the radio button)",
+      "lesson": "Lesson: {{id}}",
+      "deleteConfirm": "Delete this quiz? This action cannot be undone."
     },
     "take": {
       "submit": "Submit answers",
+      "start": "Take quiz →",
       "retry": "Try again",
       "passed": "Congratulations, you passed!",
       "failed": "Score too low",
@@ -550,7 +781,15 @@
       "examBanner": "Warning — You can only take this exam once. Take your time to focus before you start.",
       "alreadyDone": "You have already taken this exam.",
       "noQuiz": "No quiz available for this lesson.",
-      "answerAll": "Answer all questions to submit."
+      "answerAll": "Answer all questions to submit.",
+      "alreadyDoneScore": "You have already taken this exam. Score: ",
+      "examSingleAttempt": "This final exam can only be attempted once.",
+      "score": "Score:",
+      "passingScore": "Passing score:",
+      "attemptNumber": "Attempt #{{number}}",
+      "questionCount_one": "{{count}} question",
+      "questionCount_other": "{{count}} questions",
+      "attention": "Warning —"
     },
     "stats": {
       "title": "Quiz statistics",
@@ -579,6 +818,11 @@
     "saving": "Saving…",
     "saveSuccess": "Profile updated",
     "saveError": "Error updating profile"
+  },
+  "teacherQuizStats": {
+    "back": "Dashboard",
+    "noAttempts": "No attempts yet.",
+    "noLessons": "This course does not have any lessons with IDs yet."
   },
   "teacherStudents": {
     "breadcrumb": "Student progress",

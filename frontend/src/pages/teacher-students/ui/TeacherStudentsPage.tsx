@@ -7,6 +7,7 @@ import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useAuthStore } from '@/entities/session'
 import { useTeacherCourses } from '@/entities/course'
 import { useCourseEnrollments } from '@/entities/enrollment'
+import { formatDate } from '@/shared/config/i18n'
 import type { Enrollment } from '@/entities/enrollment'
 
 /** Single enrollment row inside the student table. */
@@ -19,11 +20,7 @@ function EnrollmentRow({ enrollment }: { enrollment: Enrollment }) {
   const statusClass = isComplete ? 'text-success' : 'text-accent-ink'
 
   const enrolledDate = enrollment.enrolledAt
-    ? new Date(enrollment.enrolledAt).toLocaleDateString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      })
+    ? formatDate(enrollment.enrolledAt)
     : '—'
 
   return (

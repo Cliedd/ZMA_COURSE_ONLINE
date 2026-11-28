@@ -1,6 +1,7 @@
 import { Badge, Button } from '@/shared/ui'
 import { ADMIN_USER_ROLES, useSetUserSuspended, useUpdateUserRole } from '@/entities/admin-user'
 import type { AdminUser } from '@/entities/admin-user'
+import { useTranslation } from 'react-i18next'
 
 const roleTone: Record<AdminUser['role'], 'accent' | 'success' | 'default'> = {
   ADMIN: 'accent',
@@ -10,6 +11,7 @@ const roleTone: Record<AdminUser['role'], 'accent' | 'success' | 'default'> = {
 
 /** Une ligne de la liste des utilisateurs (page admin). Non exportée du module. */
 export function UserRow({ user }: { user: AdminUser }) {
+  const { t } = useTranslation()
   const updateRole = useUpdateUserRole()
   const setSuspended = useSetUserSuspended()
 
@@ -21,13 +23,13 @@ export function UserRow({ user }: { user: AdminUser }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Badge tone={roleTone[user.role]}>{user.role}</Badge>
+        <Badge tone={roleTone[user.role]}>{t(`roles.${user.role}`)}</Badge>
         <Badge tone={user.suspended ? 'danger' : 'success'}>
-          {user.suspended ? 'Suspendu' : 'Actif'}
+          {user.suspended ? t('adminUsers.suspended') : t('adminUsers.active')}
         </Badge>
 
         <select
-          aria-label={`Rôle de ${user.email}`}
+          aria-label={t('adminUsers.roleLabel', { email: user.email })}
           value={user.role}
           disabled={updateRole.isPending}
           onChange={(e) => updateRole.mutate({ id: user.id, role: e.target.value })}
@@ -35,7 +37,7 @@ export function UserRow({ user }: { user: AdminUser }) {
         >
           {ADMIN_USER_ROLES.map((role) => (
             <option key={role} value={role}>
-              {role}
+              {t(`roles.${role}`)}
             </option>
           ))}
         </select>
@@ -47,7 +49,7 @@ export function UserRow({ user }: { user: AdminUser }) {
           disabled={setSuspended.isPending}
           onClick={() => setSuspended.mutate({ id: user.id, suspended: !user.suspended })}
         >
-          {user.suspended ? 'Réactiver' : 'Suspendre'}
+          {user.suspended ? t('adminUsers.reactivate') : t('adminUsers.suspend')}
         </Button>
       </div>
     </li>

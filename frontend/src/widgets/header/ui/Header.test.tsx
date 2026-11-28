@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { axe } from 'jest-axe'
@@ -8,6 +8,7 @@ import { i18n } from '@/shared/config/i18n'
 import { Header } from './Header'
 import { ThemeProvider } from '@/shared/theme'
 import { useAuthStore } from '@/entities/session'
+import { LOCALE_STORAGE_KEY, setLocale } from '@/shared/config/i18n'
 
 function renderHeader() {
   return render(
@@ -25,9 +26,22 @@ beforeEach(() => {
 })
 
 describe('Header — visiteur', () => {
+  it('bascule la langue de l’interface et persiste le choix', async () => {
+    await act(async () => setLocale('en'))
+    renderHeader()
+
+    await act(async () => {
+      await userEvent.click(screen.getAllByRole('button', { name: 'Switch to French' })[0]!)
+    })
+    expect(document.documentElement.lang).toBe('fr')
+    expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('fr')
+    expect(screen.getByRole('button', { name: 'Passer en Anglais' })).toBeInTheDocument()
+    await act(async () => setLocale('en'))
+  })
+
   it('affiche les entrées principales', () => {
     renderHeader()
-    const nav = screen.getByRole('navigation', { name: /principale|main/i })
+    const nav = screen.getByRole('navigation', { name: /principale|primary/i })
     expect(within(nav).getByRole('button', { name: /Formations|Courses/i })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: /Enseignants|Teachers/i })).toBeInTheDocument()
   })

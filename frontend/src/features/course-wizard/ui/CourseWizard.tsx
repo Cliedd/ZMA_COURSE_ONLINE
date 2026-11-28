@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui'
 import { useCreateCourse } from '@/entities/course'
 import type { CourseWriteRequest } from '@/entities/course'
@@ -39,13 +40,9 @@ export function toWriteRequest(values: WizardFormValues): CourseWriteRequest {
   }
 }
 
-const STEPS: { step: WizardStep; label: string }[] = [
-  { step: 1, label: 'Informations' },
-  { step: 2, label: 'Description & Recommandations' },
-]
-
 /** Assistant de création de cours en deux étapes : informations puis description & recommandations. */
 export function CourseWizard() {
+  const { t } = useTranslation()
   const { form, step, setStep, goNext, goPrevious, getStepForField } = useWizardForm()
   const createCourse = useCreateCourse()
   const navigate = useNavigate()
@@ -67,7 +64,7 @@ export function CourseWizard() {
       const firstErrorField = errorKeys[0] as string
       const targetStep = getStepForField(firstErrorField)
       setStep(targetStep)
-      setSubmitError(`Des erreurs de validation sont présentes à l'étape ${targetStep}. Veuillez les corriger avant de valider.`)
+      setSubmitError(t('courseWizard.validationStep', { step: targetStep }))
     }
   }
 
@@ -78,7 +75,7 @@ export function CourseWizard() {
     if (step < 2) {
       const valid = await goNext()
       if (!valid) {
-        setSubmitError(`Veuillez corriger les erreurs de l'étape actuelle avant de continuer.`)
+        setSubmitError(t('courseWizard.fixCurrentStep'))
       }
       return
     }
@@ -93,7 +90,7 @@ export function CourseWizard() {
     } else {
       const valid = await goNext()
       if (!valid) {
-        setSubmitError(`Veuillez corriger les erreurs avant de passer à l'étape suivante.`)
+        setSubmitError(t('courseWizard.fixBeforeNextStep'))
       }
     }
   }
@@ -101,9 +98,12 @@ export function CourseWizard() {
   return (
     <form onSubmit={(event) => event.preventDefault()} noValidate className="mx-auto max-w-2xl space-y-6">
       {/* Stepper progress indicator */}
-      <nav aria-label="Étapes de création du cours" className="border-b border-line pb-4">
+      <nav aria-label={t('courseWizard.stepperLabel')} className="border-b border-line pb-4">
         <ol className="flex items-center justify-between gap-2 sm:gap-4">
-          {STEPS.map((s) => {
+          {([
+            { step: 1 as const, label: t('courseWizard.basics') },
+            { step: 2 as const, label: t('courseWizard.details') },
+          ] as { step: WizardStep; label: string }[]).map((s) => {
             const isActive = s.step === step
             const isDone = s.step < step
             return (
@@ -141,7 +141,7 @@ export function CourseWizard() {
         </ol>
       </nav>
 
-      <p className="font-sans text-eyebrow text-accent-ink">Étape {step}/2</p>
+      <p className="font-sans text-eyebrow text-accent-ink">{t('courseWizard.stepLabel', { step })}</p>
 
       {step === 1 ? <StepBasics form={form} /> : <StepDetails form={form} />}
 
@@ -153,10 +153,10 @@ export function CourseWizard() {
 
       <div className="flex items-center justify-between gap-3 pt-4">
         <Button type="button" variant="secondary" disabled={step === 1} onClick={goPrevious}>
-          Précédent
+          {t('courseWizard.previous')}
         </Button>
         <Button type="button" onClick={handlePrimary} disabled={createCourse.isPending}>
-          {step === 1 ? 'Suivant' : createCourse.isPending ? 'Création...' : 'Créer le cours'}
+          {step === 1 ? t('courseWizard.next') : createCourse.isPending ? t('courseWizard.creating') : t('courseWizard.create')}
         </Button>
       </div>
     </form>

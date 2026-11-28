@@ -1,6 +1,7 @@
 import { Component } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { reloadOnceForChunkError } from './lazyWithReload'
+import { i18n } from '@/shared/config/i18n'
 
 interface State {
   hasError: boolean
@@ -37,14 +38,14 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
 
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-paper p-8 text-center">
-        <p className="eyebrow text-danger">Erreur</p>
-        <h1 className="max-w-xl font-serif text-h1 text-ink">Une erreur est survenue</h1>
+        <p className="eyebrow text-danger">{i18n.t('error.errorLabel')}</p>
+        <h1 className="max-w-xl font-serif text-h1 text-ink">{i18n.t('error.title')}</h1>
         <p className="max-w-prose font-sans text-body text-ink-muted">{this.state.message}</p>
         <a
           href="/"
           className="mt-2 flex min-h-touch items-center rounded bg-ink px-5 font-sans text-sm font-semibold text-paper"
         >
-          Retour à l'accueil
+          {i18n.t('notFound.backHome')}
         </a>
       </div>
     )

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import type { UseFormReturn } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useTranslation } from 'react-i18next'
 
 /** Départements enseignés — options du select à l'étape 1. Valeurs verbatim de la
  * taxonomie backend (voir DataLoader.java) : ne jamais raccourcir/traduire, sous
@@ -22,25 +23,27 @@ const optionalNumber = (message: string) =>
     z.number().min(0, message).optional(),
   )
 
-export const wizardSchema = z.object({
-  title: z.string().trim().min(1, 'Le titre est obligatoire.'),
-  department: z.string().optional(),
-  level: z.string().optional(),
-  price: z.preprocess(
-    (value) => (value === '' || value === undefined || value === null || Number.isNaN(value) ? undefined : Number(value)),
-    z
-      .number({ required_error: 'Le prix est obligatoire.', invalid_type_error: 'Veuillez saisir un prix valide.' })
-      .positive('Le prix doit être strictly supérieur à 0.'),
-  ),
-  shortDescription: z.string().trim().min(1, 'La description courte est obligatoire.'),
-  description: z.string().optional(),
-  durationHours: optionalNumber('La durée doit être positive ou nulle.'),
-  ects: optionalNumber('Les ECTS doivent être positifs ou nuls.'),
-  skills: z.string().optional(),
-  debouches: z.string().optional(),
-})
+function createWizardSchema(t: (key: string) => string) {
+  return z.object({
+    title: z.string().trim().min(1, t('courseWizard.titleRequired')),
+    department: z.string().optional(),
+    level: z.string().optional(),
+    price: z.preprocess(
+      (value) => (value === '' || value === undefined || value === null || Number.isNaN(value) ? undefined : Number(value)),
+      z
+        .number({ required_error: t('courseWizard.priceRequired'), invalid_type_error: t('courseWizard.priceInvalid') })
+        .positive(t('courseWizard.pricePositive')),
+    ),
+    shortDescription: z.string().trim().min(1, t('courseWizard.shortDescriptionRequired')),
+    description: z.string().optional(),
+    durationHours: optionalNumber(t('courseWizard.durationPositive')),
+    ects: optionalNumber(t('courseWizard.ectsPositive')),
+    skills: z.string().optional(),
+    debouches: z.string().optional(),
+  })
+}
 
-export type WizardFormValues = z.infer<typeof wizardSchema>
+export type WizardFormValues = z.infer<ReturnType<typeof createWizardSchema>>
 
 export type WizardStep = 1 | 2
 
@@ -63,8 +66,9 @@ export interface UseWizardFormResult {
  * les étapes, avec navigation et validation scoped par étape.
  */
 export function useWizardForm(): UseWizardFormResult {
+  const { t } = useTranslation()
   const form = useForm<WizardFormValues>({
-    resolver: zodResolver(wizardSchema),
+    resolver: zodResolver(createWizardSchema(t)),
     defaultValues: {
       title: '',
       department: '',

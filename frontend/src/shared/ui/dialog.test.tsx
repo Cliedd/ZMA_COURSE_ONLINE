@@ -36,7 +36,7 @@ describe('Dialog', () => {
       </Dialog>,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Ouvrir' }))
-    expect(screen.getByRole('button', { name: 'Fermer' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Fermer|Close/ })).toBeInTheDocument()
   })
 })
 

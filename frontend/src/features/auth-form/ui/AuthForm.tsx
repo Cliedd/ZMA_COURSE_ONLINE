@@ -81,10 +81,10 @@ export function AuthForm({ mode: initialMode }: { mode: 'login' | 'register' | '
   const handleResend = async () => {
     try {
       await authApi.resendVerification(resendEmail)
-      toast.success('E-mail de vérification renvoyé. Vérifiez votre boîte de réception.')
+      toast.success(t('auth.resendSuccess'))
       setShowResendVerification(false)
     } catch {
-      toast.error("Impossible de renvoyer l'e-mail. Réessayez dans quelques instants.")
+      toast.error(t('auth.resendError'))
     }
   }
 
@@ -163,7 +163,7 @@ export function AuthForm({ mode: initialMode }: { mode: 'login' | 'register' | '
               <p role="alert" className="font-sans text-sm text-danger">{formError}</p>
               {showResendVerification && (
                 <button type="button" onClick={handleResend} className="mt-1 font-sans text-xs font-semibold text-accent-ink hover:underline">
-                  Renvoyer l'e-mail de vérification
+                  {t('auth.resendVerification')}
                 </button>
               )}
             </div>
