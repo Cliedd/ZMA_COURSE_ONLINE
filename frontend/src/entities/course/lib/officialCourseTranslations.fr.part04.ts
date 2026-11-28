@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart04 = {
   'master-composition-creation-musicale': {
     sourceTitle: "Master's in Composition & Musical Creation",
-    sourceFingerprint: '656ff230',
+    sourceFingerprint: '26bd3367',
     title: 'Master en composition et création musicale',
     description:
       'Composez pour orchestre et grands ensembles. Explorez les techniques contemporaines — multiphoniques, micro-intervalles, clusters et spectralisme — ainsi que la musique électroacoustique et l’écriture pour le cinéma et la télévision. Enregistrez votre œuvre avec un orchestre ou un ensemble professionnel.',
@@ -46,7 +46,7 @@ export const officialCourseTranslationsFrPart04 = {
   },
   'master-composition-musique-image': {
     sourceTitle: "Master's in Film & Media Composition",
-    sourceFingerprint: '4ec91851',
+    sourceFingerprint: '8c50ec94',
     title: 'Master en composition pour l’image',
     description:
       'Analysez les grandes musiques de film de Herrmann, Williams, Zimmer et Morricone, ainsi que celles de compositeurs du monde entier. Travaillez la synchronisation musicale, la création sonore et le bruitage, puis réalisez une musique complète en partenariat avec une école de cinéma.',
@@ -87,7 +87,7 @@ export const officialCourseTranslationsFrPart04 = {
   },
   'licence-techniques-son-production': {
     sourceTitle: "Bachelor's in Sound Engineering & Music Production",
-    sourceFingerprint: 'eae2d699',
+    sourceFingerprint: '22623501',
     title: 'Licence en ingénierie du son et production musicale',
     description:
       'Apprenez selon les standards d’Abbey Road, du SAE Institute et de Berklee. Maîtrisez Pro Tools, Logic Pro, les consoles SSL et Neve, l’enregistrement multipiste, les percussions du monde, le mixage, la compression et la réverbération. Produisez un EP de quatre à six titres.',

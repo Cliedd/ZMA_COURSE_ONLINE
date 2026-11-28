@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart03 = {
   'licence-chant-techniques-vocales': {
     sourceTitle: "Bachelor's in Voice & Vocal Technique",
-    sourceFingerprint: '0fef4645',
+    sourceFingerprint: '3c94037d',
     title: 'Licence en chant et technique vocale',
     description:
       'Apprenez le bel canto, référence de ZMA en matière de formation vocale. Étudiez l’anatomie de la voix, le soutien diaphragmatique, le placement vocal et la diction en français, italien, anglais et dans d’autres langues. Explorez l’opéra, la mélodie française, le lied, le spiritual et le chant du monde.',
@@ -57,7 +57,7 @@ export const officialCourseTranslationsFrPart03 = {
   },
   'master-chant-lyrique-opera': {
     sourceTitle: "Master's in Opera Singing & Vocal Arts",
-    sourceFingerprint: 'c43217e1',
+    sourceFingerprint: '5a684161',
     title: 'Master en chant lyrique et arts vocaux',
     description:
       'Préparez vos rôles d’opéra avec un coach vocal et un metteur en scène. Travaillez le répertoire de Mozart, Verdi, Puccini, Debussy et Britten, tout en étudiant des interprètes majeurs tels que Jessye Norman, Leontyne Price et Angélique Kidjo. Incarnez un rôle complet sur scène devant un public.',
@@ -101,7 +101,7 @@ export const officialCourseTranslationsFrPart03 = {
   },
   'licence-composition-ecriture-musicale': {
     sourceTitle: "Bachelor's in Composition & Music Writing",
-    sourceFingerprint: 'cce3d4a1',
+    sourceFingerprint: '8abadd13',
     title: 'Licence en composition et écriture musicale',
     description:
       'Maîtrisez l’harmonie tonale, le contrepoint et l’analyse des formes musicales. Étudiez l’orchestration par familles d’instruments, l’écriture modale et pentatonique du monde, ainsi que les logiciels Sibelius et MuseScore. Composez la musique d’un court métrage.',

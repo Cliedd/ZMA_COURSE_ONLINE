@@ -25,10 +25,11 @@ function getFrenchTranslation(slug: string): OfficialCourseTranslationFr | undef
   return translationsBySlug.get(slug)
 }
 
+/** `shortDescription` is left out on purpose: rows seeded before it was derived
+ * from `description` still hold a stale value, which must not disable translation. */
 function sourceFingerprint(course: Course): string {
   const canonicalSource = JSON.stringify({
     title: course.title,
-    shortDescription: course.shortDescription,
     description: course.description,
     skills: courseSkills(course),
     outcomes: courseOutcomes(course),

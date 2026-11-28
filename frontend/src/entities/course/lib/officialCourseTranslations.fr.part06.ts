@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart06 = {
   'licence-pedagogie-musicale': {
     sourceTitle: "Bachelor's in Music Education",
-    sourceFingerprint: '97286a61',
+    sourceFingerprint: 'ce3c84f0',
     title: 'Licence en pédagogie musicale',
     description:
       'Étudiez les méthodes de référence de Kodály, Orff et Dalcroze, adaptées à des contextes culturels variés. Découvrez la psychologie du développement, les méthodes d’enseignement instrumental et effectuez un stage en école de musique. Concevez des supports pédagogiques adaptés.',
@@ -57,7 +57,7 @@ export const officialCourseTranslationsFrPart06 = {
   },
   'master-didactique-transmission-musicale': {
     sourceTitle: "Master's in Music Didactics & Transmission",
-    sourceFingerprint: 'bb3e5e9f',
+    sourceFingerprint: 'cae06d2a',
     title: 'Master en didactique et transmission musicale',
     description:
       'Explorez la pédagogie de la création musicale et l’enseignement spécialisé aux jeunes enfants, aux adultes débutants et aux personnes en situation de handicap. Concevez un cursus complet et animez votre propre session de formation de deux jours.',
@@ -98,7 +98,7 @@ export const officialCourseTranslationsFrPart06 = {
   },
   'licence-musicologie-patrimoine': {
     sourceTitle: "Bachelor's in Musicology & World Musical Heritage",
-    sourceFingerprint: 'd5b60a78',
+    sourceFingerprint: 'ac859e6d',
     title: 'Licence en musicologie et patrimoine musical mondial',
     description:
       'Étudiez l’histoire des traditions musicales du monde, des civilisations anciennes à nos jours. Découvrez l’ethnomusicologie de Charles Seeger, John Blacking et Simha Arom, l’organologie selon Hornbostel-Sachs et les archives sonores numériques du Phonogrammarchiv, de l’ILAM et de l’UNESCO.',

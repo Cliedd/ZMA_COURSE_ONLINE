@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart07 = {
   'master-ethnomusicologie-patrimoine': {
     sourceTitle: "Master's in Ethnomusicology & Intangible Heritage Conservation",
-    sourceFingerprint: 'dfb9e6a1',
+    sourceFingerprint: 'c5e0bbbf',
     title: 'Master en ethnomusicologie et sauvegarde du patrimoine immatériel',
     description:
       'Apprenez les méthodes de terrain : enregistrement, accords avec les communautés et éthique. Étudiez la Convention de l’UNESCO de 2003 sur le patrimoine immatériel et la propriété intellectuelle des musiques traditionnelles auprès de l’OAPI. Organisez un concert de restitution et enregistrez le répertoire collecté.',
@@ -46,7 +46,7 @@ export const officialCourseTranslationsFrPart07 = {
   },
   'master-management-arts-industries-culturelles': {
     sourceTitle: "Master's in Arts & Cultural Industries Management",
-    sourceFingerprint: '0f58d35c',
+    sourceFingerprint: '4d755620',
     title: 'Master en management des arts et industries culturelles',
     description:
       'Développez les compétences professionnelles recherchées par l’industrie musicale mondiale. Étudiez le droit d’auteur — SOCAM, OAPI et BSIC —, la distribution sur Boomplay, Audiomack et Africori, la programmation de tournées et les contrats discographiques. Effectuez un stage obligatoire de trois mois dans une organisation culturelle.',
@@ -101,7 +101,7 @@ export const officialCourseTranslationsFrPart07 = {
   },
   'doctorat-pratique-artistique-dma': {
     sourceTitle: 'Doctorate in Artistic Practice (DMA)',
-    sourceFingerprint: 'dfe29c99',
+    sourceFingerprint: 'a29d7be3',
     title: 'Doctorat en pratique artistique (DMA)',
     description:
       'Un parcours de trois ans associant cours individuels de niveau virtuose (au moins deux heures par semaine), séminaires de recherche-création et au moins trois récitals ou concerts publics par an. Présentez une thèse artistique et un mémoire de 80 pages, encadrez des cours de première année et participez à des conférences internationales.',
@@ -149,7 +149,7 @@ export const officialCourseTranslationsFrPart07 = {
   },
   'doctorat-musicologie-phd': {
     sourceTitle: 'Doctorate in Musicology — Ph.D',
-    sourceFingerprint: 'd2447885',
+    sourceFingerprint: 'dd49da3e',
     title: 'Doctorat en musicologie (Ph.D.)',
     description:
       'Un parcours de trois ans consacré à une recherche originale en musicologie mondiale. Rédigez une thèse d’au moins 250 pages, publiez au moins deux articles dans des revues à comité de lecture, assurez 60 heures annuelles d’enseignement encadré, participez à deux conférences internationales et soutenez votre travail devant un jury international.',

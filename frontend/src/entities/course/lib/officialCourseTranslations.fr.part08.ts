@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart08 = {
   'certificat-perfectionnement-instrumental': {
     sourceTitle: 'Certificate in Instrumental Advancement',
-    sourceFingerprint: 'ddec26fc',
+    sourceFingerprint: '1b4e00e2',
     title: 'Certificat de perfectionnement instrumental',
     description:
       'Une formation intensive de six mois comprenant six heures de cours instrumentaux par semaine, la pratique orchestrale et de la musique de chambre, ainsi que des masterclasses avec des artistes internationaux invités. Présentez-vous à un jury final composé de professionnels.',
@@ -31,7 +31,7 @@ export const officialCourseTranslationsFrPart08 = {
   },
   'certificat-jazz-arrangement': {
     sourceTitle: 'Certificate in Jazz & Arranging',
-    sourceFingerprint: '11572129',
+    sourceFingerprint: 'e16153c6',
     title: 'Certificat en jazz et arrangement',
     description:
       'En trois mois, apprenez à écrire pour de petites formations de jazz, du trio au quintette. Étudiez l’orchestration jazz, transcrivez les grands maîtres, participez à un atelier de composition originale et présentez un concert public.',
@@ -58,7 +58,7 @@ export const officialCourseTranslationsFrPart08 = {
   },
   'certificat-instruments-du-monde': {
     sourceTitle: 'Certificate in World Instruments — Practice & Repertoire',
-    sourceFingerprint: 'd058c1dd',
+    sourceFingerprint: 'a2ce28a2',
     title: 'Certificat en instruments du monde : pratique et répertoire',
     description:
       'Pendant trois mois, approfondissez la technique de l’instrument de votre choix : djembé, kora, balafon, ngoni ou sanza. Travaillez un répertoire de concert de niveau intermédiaire et la pratique polyrythmique en ensemble, puis passez un jury final public.',
@@ -83,7 +83,7 @@ export const officialCourseTranslationsFrPart08 = {
   },
   'certificat-technique-vocale': {
     sourceTitle: 'Certificate in Vocal Technique',
-    sourceFingerprint: 'e5e7c8a9',
+    sourceFingerprint: '0e81fc83',
     title: 'Certificat en technique vocale',
     description:
       'En trois mois, étudiez la physiologie de la voix, les bases du bel canto, la gestion du souffle et la diction française et italienne. Travaillez le répertoire pour chœurs et ensembles vocaux lors de cours individuels hebdomadaires et de séances collectives.',
@@ -110,7 +110,7 @@ export const officialCourseTranslationsFrPart08 = {
   },
   'certificat-orchestration': {
     sourceTitle: 'Certificate in Orchestration',
-    sourceFingerprint: 'd849de4c',
+    sourceFingerprint: '5deba6bc',
     title: 'Certificat en orchestration',
     description:
       'Pendant trois mois, apprenez les techniques d’orchestration pour petits et grands ensembles, la transcription et l’arrangement. Les partitions orchestrées sont interprétées par les étudiants instrumentistes. Le projet final consiste à arranger une œuvre traditionnelle pour orchestre de chambre.',

@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart05 = {
   'master-production-mixage-postproduction': {
     sourceTitle: "Master's in Advanced Music Production, Mixing & Post-Production",
-    sourceFingerprint: '1d58e21e',
+    sourceFingerprint: 'cac7ada5',
     title: 'Master en production musicale, mixage et postproduction avancés',
     description:
       'Approfondissez l’enregistrement orchestral et symphonique ainsi que le mixage professionnel par stems et par comparaison de références. Maîtrisez le mastering numérique et les normes de niveau sonore des plateformes, puis le mixage immersif 5.1 et binaural. Produisez un album complet de A à Z.',
@@ -47,7 +47,7 @@ export const officialCourseTranslationsFrPart05 = {
   },
   'licence-audiovisuel-broadcast': {
     sourceTitle: "Bachelor's in Audiovisual & Broadcast",
-    sourceFingerprint: 'e1aed88a',
+    sourceFingerprint: '4375adda',
     title: 'Licence en audiovisuel et diffusion',
     description:
       'Apprenez la production vidéo, l’éclairage et la postproduction avec Premiere Pro et DaVinci Resolve. Utilisez Pro Tools en postproduction, travaillez en régie TV et radio, diffusez en direct avec OBS, Wirecast ou YouTube Live et réalisez des captations de concerts multicaméras.',
@@ -100,7 +100,7 @@ export const officialCourseTranslationsFrPart05 = {
   },
   'master-postproduction-sound-design': {
     sourceTitle: "Master's in Post-Production & Sound Design",
-    sourceFingerprint: 'a5ca1868',
+    sourceFingerprint: '59ca9c58',
     title: 'Master en postproduction et design sonore',
     description:
       'Créez des univers sonores pour le cinéma international. Approfondissez le montage des dialogues, le doublage et le bruitage, puis assurez la supervision musicale d’un projet audiovisuel. Votre mémoire portera sur l’identité sonore d’un film majeur du cinéma mondial.',

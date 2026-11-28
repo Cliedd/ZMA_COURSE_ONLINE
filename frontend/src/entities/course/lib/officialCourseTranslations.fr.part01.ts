@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart01 = {
   'licence-interpretation-instrumentale': {
     sourceTitle: "Bachelor's in Instrumental Performance",
-    sourceFingerprint: 'c747722c',
+    sourceFingerprint: '84cc867f',
     title: 'Licence en interprétation instrumentale',
     description:
       'Formez-vous aux exigences des plus grandes académies du monde. Travaillez la technique instrumentale avec les méthodes de Czerny, Kreutzer, Arban et Taffanel-Gaubert. Explorez un répertoire allant du baroque au romantisme, jusqu’à la création contemporaine.',
@@ -62,7 +62,7 @@ export const officialCourseTranslationsFrPart01 = {
   },
   'master-interpretation-recherche-artistique': {
     sourceTitle: "Master's in Performance & Artistic Research",
-    sourceFingerprint: 'fbecff63',
+    sourceFingerprint: 'ccdae1b5',
     title: 'Master en interprétation et recherche artistique',
     description:
       'Bénéficiez de deux heures de cours individuels par semaine avec un maître renommé. Approfondissez le grand répertoire soliste, l’analyse de l’interprétation historique et la pratique avancée de la musique d’ensemble des XXe et XXIe siècles. Réalisez un mémoire de recherche artistique.',
@@ -107,7 +107,7 @@ export const officialCourseTranslationsFrPart01 = {
   },
   'licence-jazz-musiques-improvisees': {
     sourceTitle: "Bachelor's in Jazz & Improvised Music",
-    sourceFingerprint: '314696a9',
+    sourceFingerprint: 'ae6e6ae9',
     title: 'Licence en jazz et musiques improvisées',
     description:
       'Étudiez les méthodes de référence de David Baker, Jerry Coker et Mark Levine. Maîtrisez l’harmonie jazz, les modes, le bebop et le post-bop. Parcourez l’histoire du jazz, de ses origines aux courants contemporains, et jouez en big band comme en petites formations.',

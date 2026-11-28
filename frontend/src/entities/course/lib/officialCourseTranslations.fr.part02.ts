@@ -3,7 +3,7 @@ import type { OfficialCourseSlugFr, OfficialCourseTranslationFr } from './offici
 export const officialCourseTranslationsFrPart02 = {
   'master-jazz-performance-direction-ensemble': {
     sourceTitle: "Master's in Jazz Performance & Ensemble Direction",
-    sourceFingerprint: '58ab9a1c',
+    sourceFingerprint: '98bb88bd',
     title: 'Master en interprétation jazz et direction d’ensemble',
     description:
       'Perfectionnez votre pratique instrumentale au plus haut niveau. Composez et arrangez pour de grands ensembles de 10 à 20 musiciens, en étudiant les orchestrations de référence d’Ellington, Basie, Maria Schneider et Ibrahim. Réalisez un album complet en studio.',
@@ -48,7 +48,7 @@ export const officialCourseTranslationsFrPart02 = {
   },
   'licence-percussion-musiques-du-monde': {
     sourceTitle: "Bachelor's in World Percussion & Global Music Traditions",
-    sourceFingerprint: 'b82ccee7',
+    sourceFingerprint: 'b06ba2ee',
     title: 'Licence en percussions du monde et traditions musicales',
     description:
       'Au cœur de l’identité de ZMA, cette formation enseigne le djembé, le balafon, la kora, le ngoni, la sanza et le tambour parlant avec la même exigence que la musique classique occidentale. Travaillez la polyrythmie, la collecte de terrain et la fusion mondiale aux côtés de musiciens virtuoses de renommée internationale.',
@@ -105,7 +105,7 @@ export const officialCourseTranslationsFrPart02 = {
   },
   'master-interpretation-fusion-mondiale': {
     sourceTitle: "Master's in Global Fusion Performance & Original Creation",
-    sourceFingerprint: 'be504f5a',
+    sourceFingerprint: 'b4e150f6',
     title: 'Master en interprétation de fusion mondiale et création originale',
     description:
       'Bénéficiez de cours individuels de haut niveau avec un maître renommé. Composez pour de grands ensembles de fusion mondiale et étudiez le parcours d’artistes de référence tels que Richard Bona, Youssou N’Dour, Angélique Kidjo et Rokia Traoré.',

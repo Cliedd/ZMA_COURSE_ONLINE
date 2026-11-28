@@ -173,6 +173,21 @@ describe('localizeOfficialCourse', () => {
     expect(courseOutcomes(course)[0]).toBe('Orchestral musician')
   })
 
+  it('traduit malgré un résumé hérité d’un ancien seed', async () => {
+    const originalLanguage = i18n.resolvedLanguage ?? 'en'
+    const course = courseSchema.parse({
+      ...officialInstrumentalCourse(),
+      shortDescription: 'Legacy summary from an older seed',
+    })
+
+    await i18n.changeLanguage('fr')
+    const localized = localizeOfficialCourse(course)
+    await i18n.changeLanguage(originalLanguage)
+
+    expect(localized.title).toBe('Licence en interprétation instrumentale')
+    expect(localized.shortDescription).toContain('grandes académies du monde')
+  })
+
   it('ne traduit pas le contenu enseignant modifié d’un cours officiel', async () => {
     const originalLanguage = i18n.resolvedLanguage ?? 'en'
     const course = courseSchema.parse({
