@@ -7,4 +7,4 @@ export { useCourses, useCourse, useCourseById, useCourseReviews, useTeacherCours
 export type { CourseWriteRequest } from './api/courseApi'
 export { courseSkills, courseOutcomes, courseCurriculum, curriculumLessonCount, lessonTitle } from './lib/parseCourse'
 export type { CurriculumSection, CurriculumLesson } from './lib/parseCourse'
-export { localizeOfficialCourse, localizeOfficialCourseTitle } from './lib/localizeOfficialCourse'
+export { localizeOfficialCourse, localizeOfficialCourseTitle, localizeOfficialCourseName } from './lib/localizeOfficialCourse'

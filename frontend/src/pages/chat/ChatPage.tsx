@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { localizeOfficialCourseTitle } from '@/entities/course'
+import { localizeOfficialCourseName, localizeOfficialCourseTitle } from '@/entities/course'
 import { Send, ChevronLeft, Loader2, MessageSquare, Lock, Users, Circle } from 'lucide-react'
 import { Button } from '../../components/ui/button'
 import { Separator } from '../../components/ui/separator'
@@ -42,8 +42,8 @@ function ChatSidebar({ activeCourseId }: { activeCourseId?: string }) {
   const { data: enrollments = [] } = useMyEnrollments()
 
   const items = isTeacher
-    ? teacherRooms.map(r => ({ courseId: r.courseId, title: r.courseName }))
-    : enrollments.map(e => ({ courseId: e.courseId, title: e.courseTitle }))
+    ? teacherRooms.map(r => ({ courseId: r.courseId, title: localizeOfficialCourseName(r.courseName) }))
+    : enrollments.map(e => ({ courseId: e.courseId, title: localizeOfficialCourseName(e.courseTitle) }))
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-muted/30 md:flex">

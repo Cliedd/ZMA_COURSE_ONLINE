@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, BarChart2, Loader2 } from 'lucide-react'
-import { useCourseById, courseCurriculum } from '@/entities/course'
+import { useCourseById, courseCurriculum, localizeOfficialCourse } from '@/entities/course'
 import { useQuizByLesson, useQuizStats } from '../../../hooks/useQuiz'
 
 // Simple stats card for a single quiz/lesson
@@ -63,7 +63,8 @@ export function TeacherQuizStatsPage() {
   // Parse curriculum via the shared helper which normalises lessons and backfills
   // missing IDs (lessons created before the `id` field was introduced get a
   // stable in-memory UUID here; they'll be persisted on the next course save).
-  const curriculum = course ? courseCurriculum(course) : []
+  const displayCourse = course ? localizeOfficialCourse(course) : null
+  const curriculum = displayCourse ? courseCurriculum(displayCourse) : []
   const allLessons: { sectionTitle: string; lessonTitle: string; lessonId: string }[] = []
   for (const section of curriculum) {
     for (const lesson of section.lessons) {
@@ -84,7 +85,7 @@ export function TeacherQuizStatsPage() {
         {t('teacherQuizStats.back')}
       </Link>
       <h1 className="font-serif text-2xl text-ink mb-2">{t('quiz.stats.title')}</h1>
-      <p className="text-sm text-muted-foreground mb-8">{course?.title}</p>
+      <p className="text-sm text-muted-foreground mb-8">{displayCourse?.title}</p>
 
       {allLessons.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t('teacherQuizStats.noLessons')}</p>

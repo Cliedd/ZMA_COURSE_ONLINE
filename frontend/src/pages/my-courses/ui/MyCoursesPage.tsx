@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Skeleton, ProgressBar } from '@/shared/ui'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useMyEnrollments } from '@/entities/enrollment'
+import { levelLabel } from '@/shared/config/navigation'
+import { localizeOfficialCourseName } from '@/entities/course'
 
 export function MyCoursesPage() {
   const { t } = useTranslation()
@@ -24,8 +26,8 @@ export function MyCoursesPage() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {enrollments.map((e) => (
               <li key={e.id} className="border border-line bg-surface p-5">
-                <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent-ink">{e.courseLevel}</p>
-                <Link to={`/learning/${e.courseId}`} className="mt-1 block font-serif text-h3 text-ink hover:underline">{e.courseTitle}</Link>
+                <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent-ink">{levelLabel(t, e.courseLevel)}</p>
+                <Link to={`/learning/${e.courseId}`} className="mt-1 block font-serif text-h3 text-ink hover:underline">{localizeOfficialCourseName(e.courseTitle)}</Link>
                 <ProgressBar value={e.progress} className="mt-3" />
                 <p className="mt-2 font-sans text-sm text-ink-muted">{t('dashboard.progress', { p: Math.round(e.progress) })}</p>
               </li>

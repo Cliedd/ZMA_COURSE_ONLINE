@@ -4,6 +4,8 @@ import { Skeleton, ProgressBar } from '@/shared/ui'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useMyEnrollments } from '@/entities/enrollment'
 import type { Enrollment } from '@/entities/enrollment'
+import { levelLabel } from '@/shared/config/navigation'
+import { localizeOfficialCourseName } from '@/entities/course'
 
 export function StudentDashboard() {
   const { t } = useTranslation()
@@ -28,7 +30,7 @@ export function StudentDashboard() {
             {resume && (
               <section className="mt-8 border border-line bg-surface p-6">
                 <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent-ink">{t('dashboard.resume')}</p>
-                <h2 className="mt-2 font-serif text-h2 text-ink">{resume.courseTitle}</h2>
+                <h2 className="mt-2 font-serif text-h2 text-ink">{localizeOfficialCourseName(resume.courseTitle)}</h2>
                 <ProgressBar value={resume.progress} className="mt-4" />
                 <Link to={`/learning/${resume.courseId}`} className="mt-5 inline-flex min-h-touch items-center rounded bg-ink px-5 font-sans text-sm font-semibold text-paper">{t('dashboard.continue')}</Link>
               </section>
@@ -54,8 +56,8 @@ function EnrollmentRow({ enrollment: e }: { enrollment: Enrollment }) {
   const { t } = useTranslation()
   return (
     <li className="border border-line bg-surface p-5">
-      <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent-ink">{e.courseLevel}</p>
-      <Link to={`/learning/${e.courseId}`} className="mt-1 block font-serif text-h3 text-ink hover:underline">{e.courseTitle}</Link>
+      <p className="font-sans text-eyebrow font-bold uppercase tracking-[0.16em] text-accent-ink">{levelLabel(t, e.courseLevel)}</p>
+      <Link to={`/learning/${e.courseId}`} className="mt-1 block font-serif text-h3 text-ink hover:underline">{localizeOfficialCourseName(e.courseTitle)}</Link>
       <ProgressBar value={e.progress} className="mt-3" />
       <p className="mt-2 font-sans text-sm text-ink-muted">{t('dashboard.progress', { p: Math.round(e.progress) })}</p>
     </li>

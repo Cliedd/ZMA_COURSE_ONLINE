@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Megaphone, ChevronLeft } from 'lucide-react'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { Skeleton } from '@/shared/ui'
-import { useCourseById } from '@/entities/course'
+import { localizeOfficialCourse, useCourseById } from '@/entities/course'
 import {
   useCourseRoom,
   useEnsureRoom,
@@ -33,6 +33,7 @@ export function TeacherAnnouncementsPage() {
   const [postingWithCreate, setPostingWithCreate] = useState(false)
 
   const loading = courseLoading || roomLoading
+  const displayCourse = course ? localizeOfficialCourse(course) : null
 
   const handlePost = (content: string) => {
     if (roomId) {
@@ -85,7 +86,7 @@ export function TeacherAnnouncementsPage() {
     <div>
       <Breadcrumb
         items={[
-          { label: course?.title ?? t('announcements.course'), to: `/teacher/courses/${courseId}/edit` },
+          { label: displayCourse?.title ?? t('announcements.course'), to: `/teacher/courses/${courseId}/edit` },
           { label: t('announcements.title') },
         ]}
       />
@@ -102,7 +103,7 @@ export function TeacherAnnouncementsPage() {
 
         <h1 className="font-serif text-h1 text-ink flex items-center gap-3">
           <Megaphone className="h-7 w-7 text-accent shrink-0" aria-hidden />
-          {t('announcements.title')}&nbsp;&mdash;&nbsp;{course?.title}
+          {t('announcements.title')}&nbsp;&mdash;&nbsp;{displayCourse?.title}
         </h1>
         <p className="mt-2 font-sans text-sm text-ink-muted">
           {t('announcements.subtitle')}

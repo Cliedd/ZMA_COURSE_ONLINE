@@ -5,7 +5,7 @@ import { Users } from 'lucide-react'
 import { Skeleton, ProgressBar } from '@/shared/ui'
 import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useAuthStore } from '@/entities/session'
-import { useTeacherCourses } from '@/entities/course'
+import { localizeOfficialCourse, useTeacherCourses } from '@/entities/course'
 import { useCourseEnrollments } from '@/entities/enrollment'
 import { formatDate } from '@/shared/config/i18n'
 import type { Enrollment } from '@/entities/enrollment'
@@ -104,6 +104,7 @@ export function TeacherStudentsPage() {
 
   // Default to first course once loaded
   const resolvedCourseId = selectedCourseId || courses[0]?.id || ''
+  const selectedCourse = courses.find((course) => course.id === resolvedCourseId)
 
   return (
     <div>
@@ -162,7 +163,7 @@ export function TeacherStudentsPage() {
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.title}
+                    {localizeOfficialCourse(c).title}
                   </option>
                 ))}
               </select>
@@ -175,7 +176,7 @@ export function TeacherStudentsPage() {
           <div className="mt-6 border border-line bg-surface">
             <div className="border-b border-line px-4 py-3">
               <p className="font-sans text-sm font-semibold text-ink">
-                {courses.find((c) => c.id === resolvedCourseId)?.title ?? ''}
+                {selectedCourse ? localizeOfficialCourse(selectedCourse).title : ''}
               </p>
             </div>
             <CourseEnrollmentsTable courseId={resolvedCourseId} />

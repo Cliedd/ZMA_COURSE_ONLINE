@@ -12,6 +12,69 @@ const API = 'http://localhost/api/v1'
 
 const minimalCourse = { id: '1', slug: 'piano', title: 'Piano classique' }
 
+function officialInstrumentalCourse() {
+  const description =
+    "Train to the standards of the world's finest academies. Instrumental technique through the Czerny, Kreutzer, Arban, and Taffanel-Gaubert methods. Repertoire spanning Baroque, Classical, and Romantic works through contemporary creation."
+
+  return courseSchema.parse({
+    ...minimalCourse,
+    slug: 'licence-interpretation-instrumentale',
+    title: "Bachelor's in Instrumental Performance",
+    description,
+    shortDescription: `${description.slice(0, 117)}...`,
+    skillsJson: JSON.stringify([
+      'Complete mastery of instrumental technique',
+      'Repertoire from Bach to Bartók',
+      'Orchestral and chamber music practice',
+      'Advanced ear training and tonal harmony',
+      'Preparation for international competitions',
+      "50-minute Bachelor's recital",
+    ]),
+    debouches:
+      'Orchestral musician|Chamber musician|Soloist|Accompanist|Conservatory teacher',
+    curriculumJson: JSON.stringify([
+      {
+        id: 's1',
+        title: 'S1-S2 — Core Curriculum & Fundamentals',
+        lessons: [
+          'Intensive rhythmic and melodic ear training',
+          'Tonal harmony: triads, dominant 7th chords',
+          'History of Western music (origins–19th century)',
+          'History of world music traditions (introduction)',
+          'Musical English',
+          'Individual instrument lessons: foundational technique',
+          'Chamber orchestra — tutti and sectionals',
+        ],
+      },
+      {
+        id: 's2',
+        title: 'S3-S4 — Advanced Study',
+        lessons: [
+          'Solo repertoire: Romantic sonatas and concertos',
+          'In-depth stylistic study',
+          'Advanced sight-reading',
+          'Chamber music (2 to 5 musicians)',
+          'Advanced harmony: 7th chords, 9ths, alterations',
+          'Introduction to counterpoint',
+          'Introduction to jazz and world music traditions',
+        ],
+      },
+      {
+        id: 's3',
+        title: 'S5-S6 — Recital Level & Professional Development',
+        lessons: [
+          "Individual lessons, 2h/week — competition level",
+          "Preparing the 50-minute Bachelor's recital",
+          'Internship with a professional orchestra or ensemble',
+          'International masterclass',
+          'Studio recording',
+          'Performing arts law and methodology',
+        ],
+      },
+    ]),
+  })
+}
+
 describe('courseSchema', () => {
   it('accepte un cours minimal et applique les valeurs par défaut', () => {
     const c = courseSchema.parse(minimalCourse)
@@ -67,13 +130,7 @@ describe('parseCourse', () => {
 describe('localizeOfficialCourse', () => {
   it('localise les cours officiels uniquement pour l’affichage en français', async () => {
     const originalLanguage = i18n.resolvedLanguage ?? 'en'
-    const course = courseSchema.parse({
-      ...minimalCourse,
-      slug: 'licence-interpretation-instrumentale',
-      title: "Bachelor's in Instrumental Performance",
-      description: 'Original catalog description',
-      shortDescription: 'Original summary',
-    })
+    const course = officialInstrumentalCourse()
 
     await i18n.changeLanguage('fr')
     const localized = localizeOfficialCourse(course)
@@ -83,7 +140,51 @@ describe('localizeOfficialCourse', () => {
     expect(localized.description).toContain('grandes académies du monde')
     expect(localized.shortDescription).not.toBe(course.shortDescription)
     expect(course.title).toBe("Bachelor's in Instrumental Performance")
-    expect(course.description).toBe('Original catalog description')
+    expect(course.description).toContain("world's finest academies")
+  })
+
+  it('localise les détails du catalogue tout en préservant les identifiants et médias', async () => {
+    const originalLanguage = i18n.resolvedLanguage ?? 'en'
+    const course = officialInstrumentalCourse()
+    const sourceCurriculum = JSON.parse(course.curriculumJson)
+    sourceCurriculum[0]!.lessons[0] = {
+      id: 'lesson-1',
+      title: sourceCurriculum[0]!.lessons[0]!,
+      mediaId: 'media-1',
+    }
+    const courseWithMedia = courseSchema.parse({
+      ...course,
+      curriculumJson: JSON.stringify(sourceCurriculum),
+    })
+
+    await i18n.changeLanguage('fr')
+    const localized = localizeOfficialCourse(courseWithMedia)
+    await i18n.changeLanguage(originalLanguage)
+
+    expect(courseSkills(localized)[0]).toBe('Maîtrise complète de la technique instrumentale')
+    expect(courseOutcomes(localized)[0]).toBe('Musicien d’orchestre')
+    expect(courseCurriculum(localized)[0]?.title).toBe('S1-S2 — Tronc commun et fondamentaux')
+    expect(courseCurriculum(localized)[0]?.lessons[0]).toMatchObject({
+      id: 'lesson-1',
+      title: 'Formation auditive rythmique et mélodique intensive',
+      mediaId: 'media-1',
+    })
+    expect(courseSkills(course)[0]).toBe('Complete mastery of instrumental technique')
+    expect(courseOutcomes(course)[0]).toBe('Orchestral musician')
+  })
+
+  it('ne traduit pas le contenu enseignant modifié d’un cours officiel', async () => {
+    const originalLanguage = i18n.resolvedLanguage ?? 'en'
+    const course = courseSchema.parse({
+      ...officialInstrumentalCourse(),
+      description: 'Teacher-edited description',
+    })
+
+    await i18n.changeLanguage('fr')
+    const localized = localizeOfficialCourse(course)
+    await i18n.changeLanguage(originalLanguage)
+
+    expect(localized).toBe(course)
   })
 
   it('ne modifie pas les cours créés par les enseignants', async () => {

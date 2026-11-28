@@ -8,6 +8,7 @@ import { Breadcrumb } from '@/widgets/breadcrumb'
 import { useVerifyCertificate } from '@/entities/enrollment'
 import { AppError } from '@/shared/api/http'
 import { formatDate } from '@/shared/config/i18n'
+import { localizeOfficialCourseName } from '@/entities/course'
 
 /** Formate une date ISO selon la langue active, sans dépendance externe. */
 function formatIssuedAt(isoDate: string | null): string {
@@ -88,7 +89,7 @@ export function CertificateVerifyPage() {
                   </div>
                   <div>
                     <dt className="inline font-semibold text-ink">{t('certificateVerify.labelCourse')}</dt>
-                    <dd className="inline">{data.courseTitle}</dd>
+                    <dd className="inline">{localizeOfficialCourseName(data.courseTitle)}</dd>
                   </div>
                   {data.issuedAt && (
                     <div>
